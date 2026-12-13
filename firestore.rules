@@ -1,0 +1,126 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active != false;
+    }
+
+    // User profile, login timestamps & online presence records
+    // Passwords or secret credentials must never be stored in Firestore.
+    match /users/{userId} {
+      allow read: if isSignedIn()
+        && (request.auth.uid == userId || isAdmin());
+
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'uid', 'fullName', 'email', 'role', 'active',
+          'isOnline', 'currentPage', 'lastLoginAt', 'lastSeenAt',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.email is string
+        && request.resource.data.role == 'researcher'
+        && request.resource.data.active == true
+        && !('password' in request.resource.data);
+
+      allow update: if isSignedIn() && (
+        (
+          request.auth.uid == userId
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.keys().hasOnly([
+            'uid', 'fullName', 'email', 'role', 'active',
+            'isOnline', 'currentPage', 'lastLoginAt', 'lastSeenAt',
+            'createdAt', 'updatedAt'
+          ])
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.active == resource.data.active
+          && !('password' in request.resource.data)
+        )
+        ||
+        (
+          isAdmin()
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'active', 'updatedAt'])
+          && request.resource.data.role in ['researcher', 'admin']
+          && request.resource.data.active is bool
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    // Open community spatial space: any logged-in user can contribute & view map points
+    match /contributed_locations/{locationId} {
+      allow read: if isSignedIn()
+        && (resource.data.status in ['approved', 'pending']
+            || resource.data.uid == request.auth.uid
+            || isAdmin());
+
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'approved'
+        && request.resource.data.keys().hasOnly([
+          'uid', 'authorName', 'authorEmail', 'title', 'category', 'locality',
+          'description', 'lat', 'lon', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.category is string
+        && request.resource.data.lat is number
+        && request.resource.data.lon is number
+        && request.resource.data.lat >= 8.85
+        && request.resource.data.lat <= 9.15
+        && request.resource.data.lon >= 76.65
+        && request.resource.data.lon <= 76.95
+        && !('password' in request.resource.data);
+
+      allow update: if isSignedIn() && (
+        (
+          resource.data.uid == request.auth.uid
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.keys().hasOnly([
+            'uid', 'authorName', 'authorEmail', 'title', 'category', 'locality',
+            'description', 'lat', 'lon', 'status', 'createdAt', 'updatedAt'
+          ])
+          && request.resource.data.title is string
+          && request.resource.data.title.size() >= 2
+          && request.resource.data.title.size() <= 140
+          && request.resource.data.lat is number
+          && request.resource.data.lon is number
+          && request.resource.data.lat >= 8.85
+          && request.resource.data.lat <= 9.15
+          && request.resource.data.lon >= 76.65
+          && request.resource.data.lon <= 76.95
+          && !('password' in request.resource.data)
+        )
+        ||
+        (
+          isAdmin()
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          && request.resource.data.status in ['approved', 'hidden', 'rejected', 'pending']
+        )
+      );
+
+      allow delete: if isSignedIn()
+        && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
