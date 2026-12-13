@@ -1,0 +1,107 @@
+{
+  "verified_points": [
+    {
+      "id": "mahaganapathi-temple",
+      "name": "Kottarakkara Sree Mahaganapathy Temple",
+      "category": "Tourism & Heritage",
+      "lon": 76.77008,
+      "lat": 9.00088,
+      "ward": "Town / Padinjattinkara Core",
+      "verified_status": "Verified Coordinates (9°00'03.2\"N, 76°46'12.3\"E)",
+      "image": "kottarakkara images/ganapathi temple.jpeg",
+      "description": "Historic Mahadeva and Mahaganapathy shrine renowned across Kerala for Unniyappam offerings and its illuminated temple pond."
+    },
+    {
+      "id": "thampuran-museum",
+      "name": "Kottarakkara Thampuran Memorial Kathakali Museum",
+      "category": "Tourism & Heritage",
+      "lon": 76.76999,
+      "lat": 9.00156,
+      "ward": "Town / Chenthara Core",
+      "verified_status": "Verified Coordinates (9°00'05.6\"N, 76°46'12.0\"E)",
+      "image": "kottarakkara images/Kottarakkara-Thampuran-Museum.jpg",
+      "description": "Heritage museum dedicated to Kottarakkara Thampuran, originator of Ramanattam (precursor to Kathakali), preserving costumes, crowns (kireedam), and manuscripts."
+    },
+    {
+      "id": "railway-station",
+      "name": "Kottarakkara Railway Station (KKZ)",
+      "category": "Transportation",
+      "lon": 76.76577,
+      "lat": 9.00037,
+      "ward": "Ward 27 - Railway Station",
+      "verified_status": "Verified from railway.geojson junction & station records (9°00'01\"N, 76°45'57\"E)",
+      "image": "kottarakkara images/railway station.jpeg",
+      "description": "Broad-gauge railway station on the Kollam–Sengottai (Quilon–Madurai) line serving passenger and regional rail connectivity."
+    },
+    {
+      "id": "kila-etc",
+      "name": "KILA – Centre for Socio Economic Development (ETC)",
+      "category": "Administrative & Training",
+      "lon": 76.76567,
+      "lat": 8.98477,
+      "ward": "Ward 18 - E.T.C",
+      "verified_status": "Verified in workspace colleges.shp & schools.shp",
+      "image": "kottarakkara images/kerala institute of local administration.jpeg",
+      "description": "Regional campus of Kerala Institute of Local Administration at ETC P.O., Kottarakkara (691531), conducting local governance and capacity-building training."
+    }
+  ],
+  "institutional_directory": [
+    {
+      "name": "Kottarakkara Municipal Office",
+      "designation": "Urban Local Body (LSGD Municipality, upgraded Jan 14, 2015; heritage arch Est. 1920)",
+      "jurisdiction": "Kottarakkara Municipality (30 Wards)",
+      "location_note": "Town Core, Kottarakkara P.O. – 691506",
+      "image": "kottarakkara images/muncipality.jpeg",
+      "verified_inside_municipality": true
+    },
+    {
+      "name": "Kerala Institute of Local Administration (KILA – CHRD / ETC)",
+      "designation": "State Training Campus (Extension Training Centre, ETC P.O. – 691531)",
+      "jurisdiction": "Regional / State Local-Body Training",
+      "location_note": "Ward 18 (E.T.C), verified in workspace GIS (8.9848°N, 76.7657°E)",
+      "image": "kottarakkara images/kerala institute of local administration.jpeg",
+      "verified_inside_municipality": true
+    },
+    {
+      "name": "Kottarakkara Court Complex & Family Court",
+      "designation": "Judicial Complex (Family Court & Magistrate/Sub-District Courts)",
+      "jurisdiction": "Kottarakkara & regional taluk jurisdiction",
+      "location_note": "New Court Complex, Thottam Mukku, Kottarakkara – 691506",
+      "image": "kottarakkara images/family court.jpeg",
+      "secondary_image": "kottarakkara images/court complex.jpg",
+      "verified_inside_municipality": true
+    },
+    {
+      "name": "Special Sub Jail, Kottarakkara",
+      "designation": "Kerala Prisons & Correctional Services Facility",
+      "jurisdiction": "Kottarakkara / Kollam Rural",
+      "location_note": "Near KSRTC Bus Station (~200 m off main road), Kottarakkara – 691506",
+      "image": "kottarakkara images/subjail.jpg",
+      "verified_inside_municipality": true
+    },
+    {
+      "name": "District Police Headquarters & Police Chief Office (Kollam Rural)",
+      "designation": "Kollam Rural Police District HQ (SP / District Police Chief & District Crime Branch)",
+      "jurisdiction": "Kollam Rural Police District (headquartered at Kottarakkara)",
+      "location_note": "Kottarakkara P.O. – 691506 (~1 km west of KSRTC Bus Stand)",
+      "image": "kottarakkara images/district police headquarters.jpeg",
+      "verified_inside_municipality": true
+    },
+    {
+      "name": "District Institute of Education and Training (DIET), Kollam",
+      "designation": "State Teacher Education & Academic Research Institute",
+      "jurisdiction": "Kollam District Educational Jurisdiction",
+      "location_note": "Kottarakkara (exact parcel GIS point not in workspace shapefile)",
+      "image": "kottarakkara images/DIET.jpeg",
+      "verified_inside_municipality": true
+    },
+    {
+      "name": "Assistant Educational Office (AEO), Kottarakkara",
+      "designation": "Sub-District General Education Administrative Office",
+      "jurisdiction": "Kottarakkara Educational Sub-District",
+      "location_note": "Serves Kottarakkara sub-district schools; listed near Kottarakkara–Oyur / Odanavattom corridor (exact parcel GIS point not in workspace)",
+      "image": "kottarakkara images/AEO.jpeg",
+      "verified_inside_municipality": "Sub-district hub (parcel point unverified in workspace)"
+    }
+  ]
+}

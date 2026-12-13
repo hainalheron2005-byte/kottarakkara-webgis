@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOTTARAKKARA MUNICIPALITY WEBGIS — Login &amp; Registration</title>
+  <meta name="description" content="Secure Firebase Authentication portal for Kottarakkara Municipality WebGIS: A WebGIS Based Micro Level Resource Management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <!-- Left Geographical Showcase Panel -->
+    <section class="auth-brand-panel" aria-label="Portal Overview">
+      <div>
+        <div class="auth-brand-top">
+          <img src="kottarakkara%20images/symbol.jpeg" alt="Kottarakkara Municipality Emblem" class="auth-emblem" />
+          <div>
+            <span class="auth-kicker">MSc Geography &amp; Disaster Management</span>
+            <h1>KOTTARAKKARA MUNICIPALITY WEBGIS</h1>
+          </div>
+        </div>
+
+        <p class="auth-subtitle">
+          A WebGIS Based Micro Level Resource Management Portal for Kottarakkara Municipality, Kollam District, Kerala. Sign in to access interactive 2D/3D terrain maps, ward resource dashboards, and open GIS datasets.
+        </p>
+
+        <div class="auth-gis-chips">
+          <div class="auth-gis-chip">
+            <strong>17.75 km²</strong>
+            <span>30 Municipal Wards</span>
+          </div>
+          <div class="auth-gis-chip">
+            <strong>17–124 m</strong>
+            <span>3D DEM &amp; Slope</span>
+          </div>
+          <div class="auth-gis-chip">
+            <strong>52 Sites</strong>
+            <span>Schools &amp; Colleges GIS</span>
+          </div>
+          <div class="auth-gis-chip">
+            <strong>20+ Layers</strong>
+            <span>QGIS &amp; GeoJSON Data</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="auth-gallery-strip" aria-hidden="true">
+          <div class="auth-gallery-thumb">
+            <img src="login%20image/login%20temple.jpeg" alt="" />
+          </div>
+          <div class="auth-gallery-thumb">
+            <img src="login%20image/kadhakali%20login.jpg" alt="" />
+          </div>
+          <div class="auth-gallery-thumb">
+            <img src="login%20image/ganapathi%20temple%20login.jpeg" alt="" />
+          </div>
+        </div>
+        <div class="auth-coord-note">
+          CRS: EPSG:32643 / WGS84 &bull; 9.000°N, 76.774°E &bull; Kollam, Kerala
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Authentication Panel -->
+    <section class="auth-form-panel" aria-label="User Authentication">
+      <div class="auth-mode-tabs" role="tablist" aria-label="Authentication Mode">
+        <button type="button" id="tabLoginBtn" class="auth-mode-tab active" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" id="tabRegisterBtn" class="auth-mode-tab" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="authAlert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+      <!-- 1. Login Form -->
+      <div id="loginView" class="auth-view active">
+        <h2 class="auth-form-title">Portal Sign In</h2>
+        <p class="auth-form-desc">Enter your registered email and password to enter the WebGIS portal.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="auth-field">
+            <label for="loginEmail">Email Address</label>
+            <div class="auth-input-wrap">
+              <input type="email" id="loginEmail" name="email" placeholder="researcher@example.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="auth-input-wrap">
+              <input type="password" id="loginPassword" name="password" class="has-toggle" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="auth-pw-toggle" data-toggle-pw="loginPassword" aria-label="Show or hide password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-row-actions">
+            <span style="color:#52635e;">Session persists across refresh</span>
+            <button type="button" id="forgotPasswordLink" class="auth-link-btn">Forgot Password?</button>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="auth-submit-btn">Login to WebGIS</button>
+        </form>
+
+        <div class="auth-switch-foot">
+          New to Kottarakkara WebGIS?
+          <button type="button" id="goToRegisterLink" class="auth-link-btn">Create a new account</button>
+        </div>
+      </div>
+
+      <!-- 2. Registration Form -->
+      <div id="registerView" class="auth-view">
+        <h2 class="auth-form-title">Create New Account</h2>
+        <p class="auth-form-desc">Register with your details to access Kottarakkara Municipality WebGIS.</p>
+
+        <form id="registerForm" novalidate>
+          <div class="auth-field">
+            <label for="regFullName">Full Name</label>
+            <div class="auth-input-wrap">
+              <input type="text" id="regFullName" name="fullName" placeholder="e.g., Haina L. Heron" autocomplete="name" required />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="regEmail">Email Address</label>
+            <div class="auth-input-wrap">
+              <input type="email" id="regEmail" name="email" placeholder="researcher@example.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="regPassword">Password (minimum 6 characters)</label>
+            <div class="auth-input-wrap">
+              <input type="password" id="regPassword" name="password" class="has-toggle" placeholder="Create a strong password" autocomplete="new-password" required />
+              <button type="button" class="auth-pw-toggle" data-toggle-pw="regPassword" aria-label="Show or hide password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="regConfirmPassword">Confirm Password</label>
+            <div class="auth-input-wrap">
+              <input type="password" id="regConfirmPassword" name="confirmPassword" class="has-toggle" placeholder="Re-enter your password" autocomplete="new-password" required />
+              <button type="button" class="auth-pw-toggle" data-toggle-pw="regConfirmPassword" aria-label="Show or hide password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="registerSubmitBtn" class="auth-submit-btn">Register &amp; Enter WebGIS</button>
+        </form>
+
+        <div class="auth-switch-foot">
+          Already have an account?
+          <button type="button" id="goToLoginFromReg" class="auth-link-btn">Sign in here</button>
+        </div>
+      </div>
+
+      <!-- 3. Forgot Password Form -->
+      <div id="resetView" class="auth-view">
+        <h2 class="auth-form-title">Reset Password</h2>
+        <p class="auth-form-desc">Enter your account email and Firebase will send you a password reset link.</p>
+
+        <form id="resetForm" novalidate>
+          <div class="auth-field">
+            <label for="resetEmail">Registered Email Address</label>
+            <div class="auth-input-wrap">
+              <input type="email" id="resetEmail" name="email" placeholder="researcher@example.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <button type="submit" id="resetSubmitBtn" class="auth-submit-btn">Send Password Reset Link</button>
+        </form>
+
+        <div class="auth-switch-foot">
+          Remembered your password?
+          <button type="button" id="goToLoginFromReset" class="auth-link-btn">Back to Login</button>
+        </div>
+      </div>
+
+      <p class="auth-security-foot">
+        Secured with Firebase Authentication &bull; Passwords are never stored in Firestore.
+      </p>
+    </section>
+  </main>
+
+  <script src="env.js"></script>
+  <script type="module" src="js/auth-ui.js"></script>
+</body>
+</html>

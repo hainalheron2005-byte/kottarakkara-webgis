@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Kottarakkara Municipality WebGIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-page">
+  <div id="authGateOverlay" class="auth-gate-overlay" role="status" aria-live="polite">
+    <div class="auth-gate-box">
+      <div class="auth-gate-spinner" aria-hidden="true"></div>
+      <strong>Verifying administrator access...</strong>
+    </div>
+  </div>
+
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html">
+      <img src="kottarakkara%20images/symbol.jpeg" alt="Municipality emblem" />
+      <div>
+        <strong>Kottarakkara WebGIS</strong>
+        <span>Administrator &amp; Live Presence Panel</span>
+      </div>
+    </a>
+    <div class="admin-header-actions">
+      <a href="index.html#community-points" class="admin-link">User Panel</a>
+      <a href="interactive-map.html" class="admin-link">Interactive Map</a>
+      <a href="index.html" class="admin-link">Portal Home</a>
+      <button type="button" id="logoutBtn" class="auth-logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-title-row">
+      <div>
+        <span class="admin-kicker">Live Session Monitoring &amp; Governance</span>
+        <h1>Portal Administration</h1>
+      </div>
+      <div class="admin-stats">
+        <div class="stat-online"><strong id="onlineUsersCount">0</strong><span>Presently Online</span></div>
+        <div><strong id="todayLoginsCount">0</strong><span>Logged In Today</span></div>
+        <div><strong id="totalUsers">0</strong><span>Total Users</span></div>
+        <div><strong id="totalContribPoints">0</strong><span>User Map Points</span></div>
+      </div>
+    </section>
+
+    <div id="adminAlert" class="admin-alert" role="alert" aria-live="polite"></div>
+
+    <section id="adminRestrictedBox" class="admin-card admin-restricted" style="display:none;">
+      <h2>Administrator Role Required</h2>
+      <p id="adminRestrictedMsg">Your account is currently signed in as a researcher. To grant Administrator privileges in Firestore, set <code>role</code> to <code>"admin"</code> on your user document:</p>
+      <div class="admin-uid-box">User UID: <code id="currentUserUidDisplay">—</code></div>
+      <div style="margin-top:1rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a href="index.html" class="admin-action" style="text-decoration:none;background:#145345;color:#fff;border-color:#145345;">Return to Portal Home</a>
+        <a href="index.html#community-points" class="admin-action" style="text-decoration:none;">Open User Panel</a>
+      </div>
+    </section>
+
+    <div id="adminDashboardContent">
+      <!-- Live Online Users Strip -->
+      <section class="admin-card admin-online-strip">
+        <div class="admin-strip-head">
+          <strong><span class="online-dot-live" aria-hidden="true"></span>Presently Online Users</strong>
+          <small style="color:#60736d;">Updates automatically via live heartbeat</small>
+        </div>
+        <div id="onlineUsersStrip" class="online-pills-wrap">
+          <span style="color:#71827d;font-size:0.84rem;">Checking active sessions...</span>
+        </div>
+      </section>
+
+      <!-- Users & Login Activity Table -->
+      <section class="admin-card" style="margin-top:1.4rem;">
+        <div class="admin-toolbar">
+          <input type="search" id="userSearch" placeholder="Search user by name, email, or page..." aria-label="Search users" />
+          <select id="presenceFilter" aria-label="Filter by online status">
+            <option value="all">All presence</option>
+            <option value="online">Presently online</option>
+            <option value="offline">Offline</option>
+          </select>
+          <select id="roleFilter" aria-label="Filter by role">
+            <option value="all">All roles</option>
+            <option value="researcher">Researchers</option>
+            <option value="admin">Administrators</option>
+          </select>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Presence &amp; Active Page</th>
+                <th>Last Login</th>
+                <th>Last Seen</th>
+                <th>Role / Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="6" class="admin-loading">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Contributed Locations Management -->
+      <section class="admin-card" style="margin-top:1.6rem;">
+        <div class="admin-toolbar" style="justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.95rem;">User-Contributed Map Points (Live Moderation)</strong>
+          <select id="contribStatusFilter" aria-label="Filter locations by status">
+            <option value="all">All statuses</option>
+            <option value="approved">Visible on Map (Approved)</option>
+            <option value="hidden">Hidden</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Location &amp; Contributor</th>
+                <th>Category &amp; Coordinates</th>
+                <th>Field Information</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="contribTableBody">
+              <tr><td colspan="5" class="admin-loading">Loading contributed locations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="env.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

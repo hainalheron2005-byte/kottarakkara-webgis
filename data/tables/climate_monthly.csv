@@ -1,0 +1,13 @@
+Month,Short,Season,Rainfall_mm,Mean_Max_Temp_C,Mean_Min_Temp_C
+January,Jan,Winter / Dry,17,30.4,22.8
+February,Feb,Winter / Dry,34,31.2,23.7
+March,Mar,Summer / Pre-Monsoon,67,32.3,24.9
+April,Apr,Summer / Pre-Monsoon,166,32.4,24.9
+May,May,Summer / Pre-Monsoon,261,32.0,24.6
+June,Jun,Southwest Monsoon,477,29.9,23.5
+July,Jul,Southwest Monsoon,411,29.3,23.0
+August,Aug,Southwest Monsoon,277,29.5,23.1
+September,Sep,Southwest Monsoon,228,29.9,23.3
+October,Oct,Northeast Monsoon,311,30.1,23.5
+November,Nov,Northeast Monsoon,214,30.2,23.4
+December,Dec,Northeast Monsoon,54,30.4,22.6

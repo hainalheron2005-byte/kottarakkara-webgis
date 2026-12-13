@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Responsive Breakpoints — Desktop, Laptop, Tablet & Mobile
+   ========================================================================== */
+
+@media (max-width: 1360px) {
+  .brand-text span {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    order: 3;
+  }
+
+  .auth-nav-controls {
+    margin-left: auto;
+    order: 2;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: #0f241f;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 1.25rem;
+    gap: 0.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    display: none;
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 1180px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .thematic-workbench {
+    grid-template-columns: 1fr;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .grid-3,
+  .grid-2,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .layer-sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 290px;
+  }
+
+  .layer-sidebar.collapsed {
+    margin-left: -290px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 2.8rem 0;
+  }
+  .grid-4,
+  .hero-kpis {
+    grid-template-columns: 1fr;
+  }
+  .map-topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+  }
+  .floating-panel {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
+  }
+}

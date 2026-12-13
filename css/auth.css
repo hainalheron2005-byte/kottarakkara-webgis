@@ -1,0 +1,517 @@
+/* ==========================================================================
+   Kottarakkara Municipality WebGIS — Authentication & Route Guard Styles
+   Matches existing Deep Forest Slate (#0f241f), Deep Green (#145345),
+   Laterite Terracotta (#c2592b), and Heritage Gold (#d49a2a) palette.
+   ========================================================================== */
+
+/* ---------- Protected Route Verification Overlay ---------- */
+.auth-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at 75% 20%, rgba(30, 116, 97, 0.35), transparent 55%),
+    linear-gradient(135deg, #0b1e19 0%, #0f241f 60%, #16332c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  color: #e8f1ee;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.auth-gate-overlay.hidden {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.auth-gate-box {
+  text-align: center;
+  max-width: 360px;
+}
+
+.auth-gate-spinner {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-top-color: #d49a2a;
+  animation: ktrAuthSpin 0.8s linear infinite;
+}
+
+@keyframes ktrAuthSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Header User Badge & Logout Control ---------- */
+.auth-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.auth-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(169, 198, 188, 0.24);
+  color: #e8f1ee;
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-user-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4dc0a6;
+  flex-shrink: 0;
+}
+
+.auth-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(194, 89, 43, 0.18);
+  border: 1px solid rgba(217, 107, 56, 0.55);
+  color: #ffdcd0;
+  padding: 0.34rem 0.68rem;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.auth-logout-btn:hover {
+  background: #c2592b;
+  border-color: #c2592b;
+  color: #ffffff;
+}
+
+.auth-admin-link {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(212, 154, 42, 0.18);
+  border: 1px solid rgba(212, 154, 42, 0.5);
+  color: #f6d58e;
+  padding: 0.32rem 0.62rem;
+  border-radius: 7px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.auth-admin-link[hidden] {
+  display: none;
+}
+
+.auth-admin-link:hover {
+  background: #d49a2a;
+  color: #0f241f;
+}
+
+/* ---------- Login / Registration Page Layout ---------- */
+body.auth-page {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1b2623;
+  background:
+    linear-gradient(135deg, rgba(11, 28, 23, 0.88) 0%, rgba(15, 36, 31, 0.84) 55%, rgba(20, 83, 69, 0.82) 100%),
+    url('../login%20image/login%20temple.jpeg') center / cover no-repeat fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  position: relative;
+}
+
+/* Subtle GIS graticule / coordinate grid overlay */
+body.auth-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(169, 198, 188, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 198, 188, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(5, 14, 11, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Left Geographical / GIS Showcase Panel */
+.auth-brand-panel {
+  position: relative;
+  background:
+    linear-gradient(175deg, rgba(11, 30, 25, 0.9) 0%, rgba(20, 83, 69, 0.86) 60%, rgba(15, 36, 31, 0.94) 100%),
+    url('../login%20image/meenpidippara%20login.jpeg') center / cover no-repeat;
+  color: #e8f1ee;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.auth-brand-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.auth-emblem {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #d49a2a;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.auth-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #f6d58e;
+  margin-bottom: 0.25rem;
+}
+
+.auth-brand-panel h1 {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.32rem;
+  line-height: 1.3;
+  color: #ffffff;
+  margin: 0;
+}
+
+.auth-subtitle {
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #cfe0da;
+}
+
+.auth-gis-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+}
+
+.auth-gis-chip {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+}
+
+.auth-gis-chip strong {
+  display: block;
+  font-size: 0.96rem;
+  color: #f6d58e;
+}
+
+.auth-gis-chip span {
+  display: block;
+  font-size: 0.72rem;
+  color: #cfe0da;
+}
+
+.auth-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.auth-gallery-thumb {
+  height: 62px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.auth-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.auth-coord-note {
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  color: #a9c6bc;
+  font-family: 'Consolas', monospace;
+}
+
+/* Right Form Panel */
+.auth-form-panel {
+  padding: 2.2rem 2.15rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #edf3ef;
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  border: 1px solid #d5e0db;
+}
+
+.auth-mode-tab {
+  border: none;
+  background: transparent;
+  padding: 0.55rem 0.75rem;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #52635e;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-mode-tab.active {
+  background: #145345;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(20, 83, 69, 0.22);
+}
+
+.auth-form-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.22rem;
+  color: #0f241f;
+  margin: 0 0 0.28rem;
+}
+
+.auth-form-desc {
+  font-size: 0.84rem;
+  color: #52635e;
+  margin: 0 0 1.15rem;
+}
+
+.auth-alert {
+  display: none;
+  padding: 0.68rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+  border-left: 4px solid;
+}
+
+.auth-alert.visible {
+  display: block;
+}
+
+.auth-alert.error {
+  background: #fdf0ed;
+  border-color: #c2592b;
+  color: #7d2f12;
+}
+
+.auth-alert.success {
+  background: #eaf6f1;
+  border-color: #145345;
+  color: #0f3d32;
+}
+
+.auth-alert.info {
+  background: #eef5fa;
+  border-color: #156594;
+  color: #0f4466;
+}
+
+.auth-view {
+  display: none;
+}
+
+.auth-view.active {
+  display: block;
+}
+
+.auth-field {
+  margin-bottom: 0.9rem;
+}
+
+.auth-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1b2623;
+  margin-bottom: 0.34rem;
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input-wrap input {
+  width: 100%;
+  padding: 0.64rem 0.82rem;
+  border: 1px solid #b4c7bf;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #1b2623;
+  background: #fbfdfc;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auth-input-wrap input.has-toggle {
+  padding-right: 2.6rem;
+}
+
+.auth-input-wrap input:focus {
+  outline: none;
+  border-color: #145345;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(20, 83, 69, 0.14);
+}
+
+.auth-pw-toggle {
+  position: absolute;
+  right: 0.55rem;
+  background: transparent;
+  border: none;
+  color: #52635e;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-pw-toggle:hover {
+  color: #145345;
+}
+
+.auth-row-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+}
+
+.auth-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #145345;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.auth-link-btn:hover {
+  color: #c2592b;
+  text-decoration: underline;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 0.74rem 1rem;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #145345, #1e7461);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  box-shadow: 0 6px 16px rgba(20, 83, 69, 0.25);
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(20, 83, 69, 0.3);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-switch-foot {
+  margin-top: 1.05rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #e7efeb;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #52635e;
+}
+
+.auth-security-foot {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #6b7d77;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+  .auth-brand-panel {
+    padding: 1.65rem 1.5rem;
+  }
+  .auth-gallery-strip {
+    display: none;
+  }
+  .auth-form-panel {
+    padding: 1.65rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-gis-chips {
+    grid-template-columns: 1fr 1fr;
+  }
+  .auth-user-pill {
+    max-width: 115px;
+  }
+}

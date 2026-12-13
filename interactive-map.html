@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive WebGIS &amp; 3D Terrain Explorer — Kottarakkara Municipality</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/map-style.css" />
+  <link rel="stylesheet" href="css/education.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="map-page">
+  <!-- Firebase Auth Session Gate -->
+  <div id="authGateOverlay" class="auth-gate-overlay" role="status" aria-live="polite">
+    <div class="auth-gate-box">
+      <div class="auth-gate-spinner" aria-hidden="true"></div>
+      <strong style="display:block;font-size:1rem;margin-bottom:0.25rem;">KOTTARAKKARA MUNICIPALITY WEBGIS</strong>
+      <span style="font-size:0.84rem;color:#a9c6bc;">Verifying Firebase authentication session...</span>
+    </div>
+  </div>
+
+  <!-- Top WebGIS Bar -->
+  <header class="map-topbar">
+    <div class="map-brand">
+      <a href="index.html" title="Back to Research Portal" style="display:flex;align-items:center;gap:0.6rem;color:#fff;">
+        <img src="kottarakkara%20images/symbol.jpeg" alt="Kottarakkara Emblem" />
+        <div>
+          <h1>Kottarakkara Interactive WebGIS</h1>
+          <span>Micro-Level Resource Management &bull; 30 Wards &bull; 3D DEM</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="map-toolbar">
+      <button type="button" id="toggleSidebarBtn" class="tool-btn">☰ Layers</button>
+
+      <div class="mode-switch" role="group" aria-label="Map Dimension Mode">
+        <button type="button" id="mode2dBtn" class="mode-btn active">2D GIS</button>
+        <button type="button" id="mode3dBtn" class="mode-btn">3D Terrain</button>
+      </div>
+
+      <select id="basemapSelect" class="select-filter" style="padding:0.32rem 0.6rem;font-size:0.8rem;" aria-label="Select Basemap">
+        <option value="osm">Basemap: OpenStreetMap</option>
+        <option value="satellite">Basemap: ESRI Satellite</option>
+        <option value="topo">Basemap: ESRI Topo</option>
+        <option value="clean">Basemap: Vector Only (Offline)</option>
+      </select>
+
+      <button type="button" class="tool-btn" data-measure="distance">Measure Distance</button>
+      <button type="button" class="tool-btn" data-measure="area">Measure Area</button>
+      <button type="button" class="tool-btn" data-measure="profile">Elevation Profile</button>
+      <button type="button" id="addLocationBtn" class="tool-btn">+ Add Location</button>
+      <a href="index.html#community-points" class="tool-btn">User Panel</a>
+      <button type="button" id="resetViewBtn" class="tool-btn">Reset View</button>
+      <button type="button" id="fullscreenBtn" class="tool-btn">⛶ Fullscreen</button>
+      <a href="index.html" class="tool-btn" style="background:#c2592b;border-color:#c2592b;">&larr; Portal Home</a>
+      <span class="auth-user-pill"><span class="auth-user-dot" aria-hidden="true"></span><span id="authUserName">User</span></span>
+      <a id="adminNavLink" href="admin.html" class="tool-btn" hidden>Admin Panel</a>
+      <button type="button" id="logoutBtn" class="auth-logout-btn" title="Sign out of WebGIS">Logout</button>
+    </div>
+  </header>
+
+  <div class="map-workspace">
+    <!-- Expandable Sidebar -->
+    <aside id="layerSidebar" class="layer-sidebar" aria-label="GIS Layer Manager">
+      <div class="sidebar-head">
+        <div class="sidebar-title-row">
+          <div class="sidebar-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <h2>GIS Layer Manager</h2>
+          </div>
+          <button type="button" id="collapseSidebarBtn" class="sidebar-collapse-btn" title="Collapse GIS Layer Manager" aria-label="Collapse GIS Layer Manager">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+        <div class="search-box-wrap">
+          <svg class="search-input-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="mapSearchInput" placeholder="Search all datasets..." aria-label="Search all GIS datasets and map features" autocomplete="off" />
+          <div id="mapSearchResults" class="search-results"></div>
+        </div>
+      </div>
+      <div id="layerGroupsContainer" class="sidebar-scroll"></div>
+      <div class="sidebar-foot">
+        <span id="activeLayerCount" class="active-layer-pill">0 active</span>
+        <a href="index.html#downloads" class="sidebar-download-link">Download Data &rarr;</a>
+      </div>
+    </aside>
+
+    <!-- Map Viewport -->
+    <main class="map-stage">
+      <div id="leafletMap"></div>
+      <div id="maplibreMap" class="hidden"></div>
+
+      <!-- North Compass -->
+      <div id="compassWidget" class="compass-widget" title="North Direction (click in 3D mode to reset bearing)">
+        <span>N</span>
+        <div id="compassArrow" class="compass-arrow"></div>
+      </div>
+
+      <!-- 3D Controls -->
+      <div id="controls3d" class="terrain-3d-controls">
+        <strong style="color:#f6d58e;">3D Terrain Controls (DEM)</strong>
+        <label>Pitch: <span id="pitchVal">55°</span>
+          <input type="range" id="pitchRange" min="0" max="80" value="55" />
+        </label>
+        <label>Rotation (Bearing): <span id="bearingVal">-22°</span>
+          <input type="range" id="bearingRange" min="-180" max="180" value="-22" />
+        </label>
+        <label>Elevation Exaggeration: <span id="exagVal">3.5x</span>
+          <input type="range" id="exagRange" min="1" max="6" step="0.5" value="3.5" />
+        </label>
+        <small style="color:#cfe0da;">Powered by Terrain-RGB tiles derived from <code>digital elevation model.tif</code>.</small>
+      </div>
+
+      <!-- Measurement & Live Profile Drawer -->
+      <div id="measurePanel" class="measure-panel">
+        <div class="measure-panel-head">
+          <strong id="measureTitle" style="color:#145345;">Measurement &amp; Profile Tool</strong>
+          <div style="display:flex;gap:0.35rem;align-items:center;">
+            <button type="button" id="undoMeasureBtn" class="btn btn-secondary btn-sm" style="padding:0.18rem 0.48rem;font-size:0.74rem;" disabled>Undo</button>
+            <button type="button" id="clearMeasureBtn" class="btn btn-secondary btn-sm" style="padding:0.18rem 0.48rem;font-size:0.74rem;">Clear</button>
+            <button type="button" id="closeMeasureBtn" class="btn btn-secondary btn-sm" style="padding:0.18rem 0.45rem;font-size:0.74rem;" title="Exit measurement mode" aria-label="Close measurement tool">&times;</button>
+          </div>
+        </div>
+        <div id="measureOutput" class="measure-output">Click points on the 2D map.</div>
+        <div id="profileCanvasWrap" style="display:none;"><canvas id="liveProfileCanvas"></canvas></div>
+      </div>
+
+      <!-- Authenticated User Contribution Drawer -->
+      <div id="addLocationPanel" class="measure-panel contrib-panel" aria-label="Add Contributed Location">
+        <div class="measure-panel-head">
+          <strong style="color:#145345;">Add Community Location</strong>
+          <button type="button" id="closeAddLocationBtn" class="btn btn-secondary btn-sm" style="padding:0.18rem 0.45rem;font-size:0.74rem;" aria-label="Close Add Location">&times;</button>
+        </div>
+        <div id="addLocationAlert" class="contrib-alert" role="alert"></div>
+        <form id="addLocationForm" class="contrib-form" novalidate>
+          <button type="button" id="pickMapCoordBtn" class="btn btn-secondary btn-sm" style="width:100%;margin-bottom:0.45rem;">Pick Point on Map</button>
+          <div class="contrib-coords">
+            <input type="number" step="0.00001" id="contribLat" placeholder="Lat (e.g. 9.0005)" required />
+            <input type="number" step="0.00001" id="contribLon" placeholder="Lon (e.g. 76.7745)" required />
+          </div>
+          <input type="text" id="contribTitle" placeholder="Location title (e.g. Public Well / Culvert)" maxlength="140" required />
+          <select id="contribCategory">
+            <option value="Public Facility">Public Facility</option>
+            <option value="Waterlogging / Hazard">Waterlogging / Hazard</option>
+            <option value="Road / Transport">Road / Transport</option>
+            <option value="Education / Civic">Education / Civic</option>
+            <option value="Tourism / Heritage">Tourism / Heritage</option>
+            <option value="Environmental / Resource">Environmental / Resource</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="text" id="contribLocality" placeholder="Ward / Locality (optional)" maxlength="80" />
+          <textarea id="contribDescription" rows="2" placeholder="Field observation notes (optional)" maxlength="300"></textarea>
+          <button type="submit" id="submitLocationBtn" class="btn btn-primary btn-sm" style="width:100%;">Publish Location</button>
+        </form>
+        <div class="contrib-list-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+            <strong style="font-size:0.75rem;color:#145345;">Recent Community Points</strong>
+            <a href="index.html#community-points" style="font-size:0.72rem;font-weight:600;">Full User Panel &rarr;</a>
+          </div>
+          <div id="contribMiniList" class="contrib-mini-list"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Legend -->
+      <div id="legendPanel" class="floating-panel">
+        <button type="button" id="toggleLegendBtn" class="legend-panel-header" aria-expanded="true" title="Collapse or expand Active Map Legend">
+          <span>Active Map Legend</span>
+          <span class="legend-header-meta">
+            <span id="legendCountBadge" class="legend-count-badge">0</span>
+            <span id="legendToggleInd" class="legend-toggle-ind" aria-hidden="true">−</span>
+          </span>
+        </button>
+        <div id="legendContainer" class="legend-body"></div>
+      </div>
+
+      <!-- Live Coordinates & Elevation Bar -->
+      <div id="coordReadout" class="coord-bar">Move cursor over map for WGS84 coordinates &amp; DEM elevation</div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/education.js"></script>
+  <script src="js/layers.js"></script>
+  <script src="js/map.js"></script>
+  <script src="env.js"></script>
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/contributions.js"></script>
+</body>
+</html>

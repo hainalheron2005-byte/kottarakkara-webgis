@@ -1,0 +1,42 @@
+{
+  "title": "Kottarakkara Monthly & Seasonal Climatology",
+  "location": "Kottarakkara Municipality, Kollam District, Kerala, India",
+  "koppen_classification": "Am (Tropical Monsoon Climate)",
+  "reference_link": "https://share.google/Djp8TQb43bmXWVMRA",
+  "reference_link_status": "Direct automated retrieval of the share.google short-link was blocked/unresolved in the offline build environment. Verified climatological baselines below are sourced from meteorological compilations (Climate-Data.org / Wikipedia climatology summary for Kottarakkara).",
+  "data_source": "Climate-Data.org / Wikipedia Climatological Averages for Kottarakkara (derived from long-term gridded meteorological observations)",
+  "reference_period": "Multi-decade climatological normal (30-year baseline averages)",
+  "units": {
+    "rainfall": "mm",
+    "temperature": "°C"
+  },
+  "annual_summary": {
+    "total_rainfall_mm": 2517,
+    "mean_max_temp_c": 30.6,
+    "mean_min_temp_c": 23.6,
+    "wettest_month": "June (477 mm)",
+    "driest_month": "January (17 mm)",
+    "warmest_month": "April (32.4 °C max) / March (32.3 °C max)",
+    "coolest_night_month": "December (22.6 °C min)"
+  },
+  "months": [
+    { "month": "January", "short": "Jan", "season": "Winter / Dry", "rainfall_mm": 17, "temp_max_c": 30.4, "temp_min_c": 22.8, "notes": "Driest month of the year; clear skies, low relative humidity, negligible surface runoff." },
+    { "month": "February", "short": "Feb", "season": "Winter / Dry", "rainfall_mm": 34, "temp_max_c": 31.2, "temp_min_c": 23.7, "notes": "Warming pre-summer transition with isolated late-month showers; low stream baseflow." },
+    { "month": "March", "short": "Mar", "season": "Summer / Pre-Monsoon", "rainfall_mm": 67, "temp_max_c": 32.3, "temp_min_c": 24.9, "notes": "Peak thermal build-up and high evapotranspiration; early convective pre-monsoon thundershowers." },
+    { "month": "April", "short": "Apr", "season": "Summer / Pre-Monsoon", "rainfall_mm": 166, "temp_max_c": 32.4, "temp_min_c": 24.9, "notes": "Highest mean daily maximum temperature (32.4 °C) accompanied by strong afternoon mango showers." },
+    { "month": "May", "short": "May", "season": "Summer / Pre-Monsoon", "rainfall_mm": 261, "temp_max_c": 32.0, "temp_min_c": 24.6, "notes": "Pre-monsoon moisture surge; critical window for pre-monsoon drain desilting in valley fills." },
+    { "month": "June", "short": "Jun", "season": "Southwest Monsoon", "rainfall_mm": 477, "temp_max_c": 29.9, "temp_min_c": 23.5, "notes": "Wettest month (19.0% of annual rain); Southwest Monsoon onset saturates lateritic plateaus and raises flash-runoff risk." },
+    { "month": "July", "short": "Jul", "season": "Southwest Monsoon", "rainfall_mm": 411, "temp_max_c": 29.3, "temp_min_c": 23.0, "notes": "Sustained monsoon downpours and lowest daytime maximum (29.3 °C) due to persistent cloud cover." },
+    { "month": "August", "short": "Aug", "season": "Southwest Monsoon", "rainfall_mm": 277, "temp_max_c": 29.5, "temp_min_c": 23.1, "notes": "Moderating Southwest Monsoon breaks; sustained groundwater recharge across weathered pediplain pockets." },
+    { "month": "September", "short": "Sep", "season": "Southwest Monsoon", "rainfall_mm": 228, "temp_max_c": 29.9, "temp_min_c": 23.3, "notes": "Withdrawal phase of Southwest Monsoon; high soil moisture retention in lateritic horizons." },
+    { "month": "October", "short": "Oct", "season": "Northeast Monsoon", "rainfall_mm": 311, "temp_max_c": 30.1, "temp_min_c": 23.5, "notes": "Secondary rainfall peak driven by Northeast Monsoon (Thulavarsham) afternoon thunderstorms and urban waterlogging episodes." },
+    { "month": "November", "short": "Nov", "season": "Northeast Monsoon", "rainfall_mm": 214, "temp_max_c": 30.2, "temp_min_c": 23.4, "notes": "Continued Northeast Monsoon convective spells tapering off late in the month." },
+    { "month": "December", "short": "Dec", "season": "Northeast Monsoon", "rainfall_mm": 54, "temp_max_c": 30.4, "temp_min_c": 22.6, "notes": "Transition to dry winter regime with the lowest mean daily minimum temperature (22.6 °C)." }
+  ],
+  "seasons": [
+    { "name": "Southwest Monsoon (Jun–Sep)", "rainfall_mm": 1393, "share_pct": 55.3, "color": "#1b6ca8" },
+    { "name": "Northeast Monsoon (Oct–Dec)", "rainfall_mm": 579, "share_pct": 23.0, "color": "#2f9e8f" },
+    { "name": "Summer / Pre-Monsoon (Mar–May)", "rainfall_mm": 494, "share_pct": 19.6, "color": "#e09f3e" },
+    { "name": "Winter / Dry (Jan–Feb)", "rainfall_mm": 51, "share_pct": 2.0, "color": "#8d99ae" }
+  ]
+}

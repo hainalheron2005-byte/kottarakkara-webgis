@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A WebGIS Based Micro Level Resource Management: A Case Study of Kottarakkara Municipality</title>
+  <meta name="description" content="MSc Geography and Disaster Management WebGIS Research Portal for Kottarakkara Municipality, Kollam District, Kerala." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/education.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/user-panel.css" />
+</head>
+<body>
+  <!-- Firebase Auth Session Gate -->
+  <div id="authGateOverlay" class="auth-gate-overlay" role="status" aria-live="polite">
+    <div class="auth-gate-box">
+      <div class="auth-gate-spinner" aria-hidden="true"></div>
+      <strong style="display:block;font-size:1rem;margin-bottom:0.25rem;">KOTTARAKKARA MUNICIPALITY WEBGIS</strong>
+      <span style="font-size:0.84rem;color:#a9c6bc;">Verifying Firebase authentication session...</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="kottarakkara%20images/symbol.jpeg" alt="Kottarakkara Municipal Council Emblem" class="brand-emblem" />
+        <div class="brand-text">
+          <strong>Kottarakkara WebGIS</strong>
+          <span>Micro-Level Resource Management Portal</span>
+        </div>
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <ul id="navLinks" class="nav-links">
+        <li id="adminNavLink" hidden><a href="admin.html">Admin Panel</a></li>
+        <li><a href="#thematic">Themes</a></li>
+        <li><a href="#climate">Climate</a></li>
+        <li><a href="#demographics">Demographics</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#atlas">Atlas</a></li>
+        <li><a href="#transport">Transport</a></li>
+        <li><a href="#tourism">Tourism</a></li>
+        <li><a href="#institutions">Institutions</a></li>
+        <li><a href="#watershed">Watershed</a></li>
+        <li><a href="#disaster">Disaster</a></li>
+        <li><a href="#downloads">Downloads</a></li>
+        <li><a href="#developer">Developer</a></li>
+        <li><a href="#community-points">User Panel</a></li>
+        <li><a href="interactive-map.html" class="nav-cta">OPEN INTERACTIVE WEBGIS MAP</a></li>
+      </ul>
+
+      <div class="auth-nav-controls">
+        <a href="admin.html" id="adminNavLink" class="auth-admin-link" hidden>Admin</a>
+        <span class="auth-user-pill"><span class="auth-user-dot" aria-hidden="true"></span><span id="authUserName">User</span></span>
+        <button type="button" id="logoutBtn" class="auth-logout-btn" title="Sign out of WebGIS">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">MSc Geography &amp; Disaster Management Research Portal</span>
+          <h1>A WebGIS Based Micro Level Resource Management: A Case Study of Kottarakkara Municipality</h1>
+          <p class="hero-lead">
+            An integrated spatial decision-support platform combining QGIS thematic mapping, 30-meter terrain elevation &amp; slope modelling, hydrological basin profiling, climatic-demographic dashboards, and open-access geospatial datasets for Kottarakkara Municipality, Kollam District, Kerala.
+          </p>
+          <div class="hero-actions">
+            <a href="interactive-map.html" class="btn btn-hero">OPEN INTERACTIVE WEBGIS MAP &rarr;</a>
+            <a href="interactive-map.html?mode=3d" class="btn btn-outline-light">Launch 3D Terrain Map</a>
+            <a href="#downloads" class="btn btn-outline-light">Free GIS Data Centre</a>
+          </div>
+          <div class="hero-kpis">
+            <div class="kpi-box"><span class="val">17.75 km²</span><span class="lbl">GIS Municipal Area</span></div>
+            <div class="kpi-box"><span class="val">30 Wards</span><span class="lbl">Micro-Level Units</span></div>
+            <div class="kpi-box"><span class="val">17–124 m</span><span class="lbl">DEM Elevation Range</span></div>
+            <div class="kpi-box"><span class="val">2,517 mm</span><span class="lbl">Mean Annual Rainfall</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <img src="kottarakkara%20images/muncipality.jpeg" alt="Kottarakkara Municipal Office" />
+          <h3 style="color:#f6d58e;font-size:1.02rem;margin-bottom:0.5rem;">Research Scope &amp; Objectives</h3>
+          <ul class="hero-obj-list">
+            <li>Inventory &amp; visualize ward-level physical, geological, drainage &amp; socio-infrastructure assets.</li>
+            <li>Evaluate micro-watershed behavior across Kallada &amp; Ithikkara sub-basins (1.54 km/km² density).</li>
+            <li>Identify terrain-driven waterlogging &amp; steep-slope susceptibility zones for local mitigation.</li>
+            <li>Publish all QGIS maps, GeoJSONs, Shapefiles &amp; GeoTIFFs in an open academic repository.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. Geographical Profile & Thematic Resource Maps -->
+    <section id="thematic" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 01 &bull; Geospatial Themes</span>
+            <h2>Geographical Profile &amp; Thematic Resource Maps</h2>
+            <p class="section-desc">Interactive thematic layers derived directly from the Kottarakkara QGIS project. Select any theme to inspect live GIS layers, legends, geographical interpretation, and original PDF/GIS downloads.</p>
+          </div>
+          <a href="interactive-map.html" class="btn btn-primary btn-sm">Open Full-Screen Map</a>
+        </div>
+
+        <div id="thematicTabs" class="tab-bar">
+          <button type="button" class="tab-btn active" data-theme="location">1. Location Map</button>
+          <button type="button" class="tab-btn" data-theme="geology">2. Geology</button>
+          <button type="button" class="tab-btn" data-theme="geomorphology">3. Geomorphology</button>
+          <button type="button" class="tab-btn" data-theme="drainage">4. Drainage</button>
+          <button type="button" class="tab-btn" data-theme="soil">5. Soil</button>
+          <button type="button" class="tab-btn" data-theme="buildings">6. Building Distribution</button>
+          <button type="button" class="tab-btn" data-theme="roads">7. Road Network</button>
+          <button type="button" class="tab-btn" data-theme="education">8. Schools &amp; Colleges</button>
+        </div>
+
+        <div class="thematic-workbench">
+          <div class="card">
+            <div id="thematicMiniMap" class="mini-map-box"></div>
+            <div id="thematicLegend" class="map-legend-inline"></div>
+          </div>
+          <div id="thematicInfoPanel" class="card"></div>
+        </div>
+
+        <!-- Schools & Colleges Educational Resource Information System -->
+        <div id="educationSystem" class="card edu-system-card">
+          <div class="edu-header-bar">
+            <div>
+              <span class="section-tag">Educational Resource Information System</span>
+              <h3>Schools &amp; Colleges Spatial Directory</h3>
+              <p style="font-size:0.86rem;color:#52635e;">
+                Sourced directly from <code>kottarakkara school.shp</code> (40 schools) and <code>kottarakkara college.shp</code> (12 colleges &amp; training centres). Click any map marker or card to inspect full attribute details from the GIS tables.
+              </p>
+            </div>
+            <span id="eduResultsCount" class="badge">Loading 52 institutions...</span>
+          </div>
+
+          <div class="edu-filter-bar">
+            <div class="edu-pill-group" role="group" aria-label="Filter by institution category">
+              <button type="button" class="edu-filter-btn active" data-edu-filter="ALL">All Institutions (52)</button>
+              <button type="button" class="edu-filter-btn" data-edu-filter="school">Schools Only (40)</button>
+              <button type="button" class="edu-filter-btn" data-edu-filter="college">Colleges Only (12)</button>
+            </div>
+            <div class="edu-search-controls">
+              <input type="search" id="eduSearchInput" class="input-search" placeholder="Search school or college by name or locality..." aria-label="Search schools and colleges by name" />
+              <button type="button" id="eduResetBtn" class="btn btn-secondary btn-sm" style="display:none;">Reset</button>
+            </div>
+          </div>
+
+          <div class="edu-map-wrap">
+            <div id="eduInteractiveMap"></div>
+            <div class="map-legend-inline">
+              <span class="legend-item"><span class="legend-swatch" style="background:#0277bd;border-radius:50%;"></span>Schools (40 clickable markers)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#6a1b9a;border-radius:50%;"></span>Colleges &amp; Training Institutes (12 clickable markers)</span>
+            </div>
+          </div>
+
+          <div id="eduCardsGrid" class="edu-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Climate & Weather Section -->
+    <section id="climate" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 02 &bull; Hydro-Climatology</span>
+            <h2>Climate and Weather Analysis Dashboard</h2>
+            <p class="section-desc">Tropical Monsoon regime (Köppen <em>Am</em>) governing Kottarakkara's surface runoff, lateritic recharge, and pre-monsoon thermal stress. Click any month button or chart bar/slice to inspect monthly details.</p>
+          </div>
+          <a href="data/tables/climate_monthly.csv" class="btn btn-secondary btn-sm" download>Download Climate CSV</a>
+        </div>
+
+        <div id="climateSourceNote" class="notice-banner info">Loading climate metadata...</div>
+
+        <div class="grid-4" style="margin-bottom:1.5rem;">
+          <div class="stat-card water"><div class="stat-val">2,517 mm</div><div class="stat-lbl">Mean Annual Rainfall</div></div>
+          <div class="stat-card water"><div class="stat-val">477 mm</div><div class="stat-lbl">Wettest Month (June)</div></div>
+          <div class="stat-card geo"><div class="stat-val">32.4 °C</div><div class="stat-lbl">Peak Mean Max Temp (April)</div></div>
+          <div class="stat-card gold"><div class="stat-val">55.3%</div><div class="stat-lbl">SW Monsoon Share (1,393 mm)</div></div>
+        </div>
+
+        <div id="climateMonthPills" class="tab-bar"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;font-size:1.02rem;">Monthly Average Rainfall (mm)</h3>
+            <div class="chart-box"><canvas id="climateRainBarChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;font-size:1.02rem;">Monthly Mean Max &amp; Min Temperature (°C)</h3>
+            <div class="chart-box"><canvas id="climateTempBarChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;font-size:1.02rem;">Seasonal Rainfall Contribution (mm)</h3>
+            <div class="chart-box"><canvas id="climateSeasonPieChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;font-size:1.02rem;">Monthly Rainfall Distribution (% of Annual Total)</h3>
+            <div class="chart-box"><canvas id="climateDistLineChart"></canvas></div>
+          </div>
+        </div>
+
+        <div id="climateInspector" class="detail-inspector"></div>
+      </div>
+    </section>
+
+    <!-- 3. Demographic Analysis Section -->
+    <section id="demographics" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 03 &bull; Socio-Spatial Profile</span>
+            <h2>Demographic &amp; 30-Ward Spatial Dashboard</h2>
+            <p class="section-desc">Official Census of India 2011 baseline (Kottarakkara Census Town, prior to 14 January 2015 upgrade to Municipality) paired with verified GIS ward area and terrain metrics across all 30 wards.</p>
+          </div>
+          <a href="data/tables/wards_spatial_stats.csv" class="btn btn-secondary btn-sm" download>Download Ward GIS CSV</a>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:1.5rem;">
+          <div class="stat-card"><div class="stat-val">29,788</div><div class="stat-lbl">Total Population (Census 2011)</div></div>
+          <div class="stat-card gold"><div class="stat-val">1,116</div><div class="stat-lbl">Sex Ratio (F per 1,000 M)</div></div>
+          <div class="stat-card water"><div class="stat-val">96.37%</div><div class="stat-lbl">Effective Literacy (7+ yrs)</div></div>
+          <div class="stat-card geo"><div class="stat-val">7,669</div><div class="stat-lbl">Households (1,713 / km²)</div></div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:1.5rem;">
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;font-size:1rem;">Gender Composition (Census 2011)</h3>
+            <div class="chart-box"><canvas id="demoGenderPie"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;font-size:1rem;">Literacy Rates by Gender (%)</h3>
+            <div class="chart-box"><canvas id="demoLiteracyBar"></canvas></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:0.75rem;font-size:1rem;">SC / ST Population Share (Census 2011)</h3>
+            <div class="chart-box"><canvas id="demoSocialPie"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+          <h3 style="margin-bottom:0.75rem;font-size:1.05rem;">All 30 Wards — Verified GIS Area (km²) &amp; Mean DEM Elevation (m)</h3>
+          <div class="chart-box" style="height:330px;"><canvas id="demoWardsBar"></canvas></div>
+        </div>
+
+        <div id="demoInspector" class="detail-inspector" style="margin-bottom:1.5rem;">
+          <h4>Interactive Demographic Inspector</h4>
+          <p style="font-size:0.9rem;color:#dcebe5;">Click any chart bar, pie slice, or ward bar above to inspect verified Census 2011 or GIS spatial metrics.</p>
+        </div>
+
+        <div class="notice-banner">
+          <strong>Dataset Transparency &amp; Missing Demographic Sub-Tables:</strong>
+          <ul id="demoDataGaps" style="margin:0.4rem 0 0 1.2rem;"></ul>
+        </div>
+
+        <div class="card">
+          <div class="table-controls">
+            <h3>30 Municipal Wards — GIS Area &amp; Zonal Terrain Table</h3>
+            <input type="search" id="wardSearchInput" class="input-search" placeholder="Filter by ward name or number..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ward No.</th><th>Ward Name</th><th>Area (km²)</th><th>Elevation Range</th><th>Mean Elev</th><th>Mean Slope</th><th>Map</th></tr>
+              </thead>
+              <tbody id="wardTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. History & Cultural Heritage -->
+    <section id="history" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 04 &bull; Heritage &amp; Polity</span>
+            <h2>History and Cultural Heritage</h2>
+            <p class="section-desc">Evolution of Kottarakkara from the 14th-century seat of the Ilayidathu Swarupam dynasty and birthplace of Ramanattam/Kathakali to modern municipal governance.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="card photo-card">
+            <img src="kottarakkara%20images/history.jpg" alt="Kathakali heritage portrait from workspace History image file" style="height:360px;object-fit:cover;object-position:top;" />
+            <div class="photo-card-body">
+              <span class="badge gold">Workspace Asset: kottarakkara images/history.jpg</span>
+              <h3>Cultural Identity: Birthplace of Ramanattam</h3>
+              <p style="font-size:0.9rem;color:#52635e;">
+                The supplied <code>history.jpg</code> image depicts classical Kathakali Vesham (Pacha character), symbolizing Kottarakkara's enduring cultural contribution through Prince Kottarakkara Thampuran's 17th-century <em>Ramanattam</em>.
+              </p>
+              <p style="font-size:0.84rem;color:#1b2623;">
+                <strong>Historiographical Note:</strong> While the Ilayidathu Swarupam dynasty, 18th-century Dutch interactions, and 1742–1746 Travancore annexation are well attested in state archives, the exact architectural footprints of all "seven palaces" (<em>Ezhu Kottarangal</em>) belong partly to local oral tradition.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-era">14th Century &bull; Established Polity</span>
+              <h3>Kottarakkara – The Land of Palaces</h3>
+              <p style="font-size:0.9rem;">Derived from <em>Kottaram</em> (palace) and <em>kara</em> (land), Kottarakkara served as the royal headquarters of the <strong>Ilayidathu Swarupam</strong> dynasty, an offshoot of the Venad ruling house. Historical traditions reference seven palaces built across the core settlement.</p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-era">17th Century &bull; Cultural Renaissance</span>
+              <h3>Origin of Kathakali (Ramanattam)</h3>
+              <p style="font-size:0.9rem;">Following cultural rivalry between the rulers of Kottarakkara and Kozhikode (where <em>Krishnanattam</em> was performed in Sanskrit), <strong>Kottarakkara Thampuran</strong> (Vira Kerala Varma) composed <em>Ramanattam</em> in eight episodes based on the Ramayana in accessible Malayalam—evolving into classical <strong>Kathakali</strong>.</p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-era">18th Century &bull; Colonial &amp; Travancore Era</span>
+              <h3>Dutch Involvement &amp; Travancore Integration</h3>
+              <p style="font-size:0.9rem;">During the early 18th century, the Dutch East India Company maintained diplomatic and trade ties with Ilayidathu Swarupam. After military conflict with <strong>Marthanda Varma</strong> (including the 1741 Colachel campaign and subsequent engagements), the principality was integrated into the Kingdom of <strong>Travancore</strong>.</p>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-era">1949 – 2015 &bull; Modern Administration</span>
+              <h3>Travancore-Cochin to Municipality</h3>
+              <p style="font-size:0.9rem;">Integrated into <strong>Travancore-Cochin</strong> (1949) and <strong>Kerala State</strong> (1956), Kottarakkara functioned as a major Taluk headquarters and Grama Panchayat (Municipal heritage arch dated 1920) before formal elevation to <strong>Kottarakkara Municipality</strong> on 14 January 2015.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Physical Geography & Terrain Atlas -->
+    <section id="atlas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 05 &bull; Topographic Atlas</span>
+            <h2>Kottarakkara Geographical Atlas</h2>
+            <p class="section-desc">DEM, Slope, Contours, Hillshade, West–East Elevation Profiles, and the 30-Ward 1:200m Satellite Atlas extracted from the Maps repository.</p>
+          </div>
+          <a href="interactive-map.html?mode=3d" class="btn btn-primary btn-sm">Open 3D Terrain Explorer</a>
+        </div>
+
+        <div id="atlasTabs" class="tab-bar">
+          <button type="button" class="tab-btn active" data-atlas="dem">DEM (17–124 m)</button>
+          <button type="button" class="tab-btn" data-atlas="slope">Slope Map</button>
+          <button type="button" class="tab-btn" data-atlas="contour">Contour Map</button>
+          <button type="button" class="tab-btn" data-atlas="hillshade">Hillshade Map</button>
+          <button type="button" class="tab-btn" data-atlas="pseudocolour">Pseudocolour &amp; Relief</button>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="card">
+            <div id="atlasMiniMap" class="mini-map-box"></div>
+          </div>
+          <div style="display:grid;gap:1.25rem;">
+            <div id="atlasDetailBox" class="card"></div>
+
+            <!-- Elevation Profile Interactive Explorer -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+                <h3 style="font-size:1rem;">Interactive Elevation Profiles (DEM Sampler)</h3>
+                <div id="transectTabs" style="display:flex;gap:0.35rem;">
+                  <button type="button" class="tab-btn active" data-transect="A-A1" style="padding:0.3rem 0.65rem;">A-A1</button>
+                  <button type="button" class="tab-btn" data-transect="B-B1" style="padding:0.3rem 0.65rem;">B-B1</button>
+                  <button type="button" class="tab-btn" data-transect="C-C1" style="padding:0.3rem 0.65rem;">C-C1</button>
+                  <button type="button" class="tab-btn" data-transect="D-D1" style="padding:0.3rem 0.65rem;">D-D1</button>
+                </div>
+              </div>
+              <div class="chart-box" style="height:200px;"><canvas id="atlasProfileChart"></canvas></div>
+              <div class="download-row" style="margin-top:0.65rem;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.KTRModal.openPdf('maps/ELEVATION PROFILE KTR COMPLETED.pdf', 'Topographic Elevation Profile Map')">Preview Official Profile PDF</button>
+                <a href="maps/ELEVATION%20PROFILE%20KTR%20COMPLETED.pdf" class="btn btn-secondary btn-sm" download>Download Profile PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 30-Ward Satellite Atlas Selector -->
+        <div class="card" style="margin-top:1.5rem;display:grid;grid-template-columns:1fr 1.4fr;gap:1.5rem;align-items:center;">
+          <div>
+            <span class="badge">ATLAS COMPLETED.pdf &bull; 30 Pages (21.3 MB)</span>
+            <h3 style="margin:0.45rem 0;">30-Ward Satellite Imagery Atlas (Alumpara–Velamkonam)</h3>
+            <p style="font-size:0.88rem;color:#52635e;margin-bottom:0.85rem;">Select any ward page from the 30-page 1:200 m satellite atlas to inspect its ward terrain statistics or open the page directly.</p>
+            <select id="atlasWardSelect" class="select-filter" style="width:100%;margin-bottom:0.75rem;"></select>
+            <a href="maps/ATLAS%20COMPLETED.pdf" class="btn btn-secondary btn-sm" download>Download Full 30-Page Atlas PDF (21.3 MB)</a>
+          </div>
+          <div id="atlasWardInfo" class="info-block" style="padding:1.1rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Transportation & Connectivity -->
+    <section id="transport" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 06 &bull; Multimodal Mobility</span>
+            <h2>Transportation and Connectivity</h2>
+            <p class="section-desc">Strategic crossroads linking Main Central Road (SH-1), NH-744 (Kollam–Shenkottai), 26.39 km of classified major roads, 688 OSM local road segments, and the broad-gauge Kollam–Sengottai railway line.</p>
+          </div>
+          <div class="download-row">
+            <a href="maps/ktr%20roads%20completed.pdf" class="btn btn-secondary btn-sm" download>Download Roads PDF</a>
+            <a href="data/archives/kottarakkara_road_shp.zip" class="btn btn-primary btn-sm" download>Road Shapefile (.zip)</a>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card photo-card">
+            <img src="kottarakkara%20images/mc%20road.jpeg" alt="MC Road Kottarakkara" />
+            <div class="photo-card-body">
+              <span class="badge">State Highway 1 (MC Road)</span>
+              <h3>Main Central (MC) Road Corridor</h3>
+              <p style="font-size:0.88rem;color:#52635e;">Connects Thiruvananthapuram in the south through Kottarakkara (Pulamon–Town–KSRTC corridor) northward toward Adoor, Kottayam, and Angamaly. SH segments inside the municipality total 7.08 km alongside 17.41 km of District Roads.</p>
+            </div>
+          </article>
+
+          <article class="card photo-card">
+            <img src="kottarakkara%20images/railway%20station.jpeg" alt="Kottarakkara Railway Station" />
+            <div class="photo-card-body">
+              <span class="badge water">Station Code: KKZ</span>
+              <h3>Kottarakkara Railway Station</h3>
+              <p style="font-size:0.88rem;color:#52635e;">Located in Ward 27 (9.0004°N, 76.7658°E) on the Kollam–Sengottai broad-gauge line (verified in <code>railway.geojson</code>), linking Kollam Junction to Punalur, Tenkasi, and Madurai.</p>
+              <a href="interactive-map.html?layer=railway&focus=railway-station" class="btn btn-secondary btn-sm" style="margin-top:auto;">Locate Station on Map</a>
+            </div>
+          </article>
+
+          <article class="card photo-card">
+            <img src="kottarakkara%20images/transportation.jpeg" alt="Aerial view of Kottarakkara road hub and bus stand" />
+            <div class="photo-card-body">
+              <span class="badge geo">NH-744 &amp; Town Hub</span>
+              <h3>KSRTC &amp; Arterial Junctions</h3>
+              <p style="font-size:0.88rem;color:#52635e;">NH-744 (Kollam–Shenkottai Road) intersects MC Road at the central commercial core, supported by the KSRTC Bus Station (Ward 5) and feeder routes to Puthoor, Oyoor, and Ezhukone.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Tourism & Important Places -->
+    <section id="tourism" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 07 &bull; Cultural &amp; Eco-Tourism</span>
+            <h2>Tourism and Important Places</h2>
+            <p class="section-desc">Key heritage, spiritual, and natural attractions around Kottarakkara using verified workspace photography and spatial coordinates.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card photo-card">
+            <img src="kottarakkara%20images/Kottarakkara-Thampuran-Museum.jpg" alt="Kottarakkara Thampuran Memorial Museum" />
+            <div class="photo-card-body">
+              <span class="badge">Verified Location &bull; 9.0016°N, 76.7700°E</span>
+              <h3>1. Kottarakkara Kathakali Museum</h3>
+              <p style="font-size:0.88rem;color:#52635e;">Also known as the Kottarakkara Thampuran Memorial Museum of Classical Arts, this traditional Kerala tiled structure preserves classical Kathakali crowns, costumes, instruments, and Ramanattam heritage artifacts.</p>
+              <div class="download-row" style="margin-top:auto;">
+                <a href="interactive-map.html?layer=landmarks&focus=thampuran-museum" class="btn btn-primary btn-sm">View on Map</a>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.KTRModal.openImage('kottarakkara images/kadhakali.jpeg', 'Kathakali Museum Entrance & Elephant Statue', 'Photo from workspace: kadhakali.jpeg')">More Photo</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card photo-card">
+            <img src="kottarakkara%20images/ganapathi%20temple.jpeg" alt="Kottarakkara Sree Mahaganapathy Temple Pond" />
+            <div class="photo-card-body">
+              <span class="badge">Verified Location &bull; 9.0009°N, 76.7701°E</span>
+              <h3>2. Sree Mahaganapathy Temple</h3>
+              <p style="font-size:0.88rem;color:#52635e;">Historic Padinjattinkara / Town shrine originally dedicated to Lord Shiva (Kizhakkekkara Mahadeva) and celebrated statewide for Sree Mahaganapathy <em>Unniyappam</em> offerings, traditional temple pond, and festival illuminations.</p>
+              <div class="download-row" style="margin-top:auto;">
+                <a href="interactive-map.html?layer=landmarks&focus=mahaganapathi-temple" class="btn btn-primary btn-sm">View on Map</a>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.KTRModal.openImage('kottarakkara images/ganapathi temple 2.jpeg', 'Temple Pond Panorama', 'Photo from workspace: ganapathi temple 2.jpeg')">View Panorama</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card photo-card">
+            <img src="kottarakkara%20images/meenpidippara.jpeg" alt="Meenpidippara Waterfall and Eco-Tourism Spot" />
+            <div class="photo-card-body">
+              <span class="badge warn">Greater Kottarakkara Belt (Regional Site)</span>
+              <h3>3. Meenpidippara Eco-Tourism</h3>
+              <p style="font-size:0.88rem;color:#52635e;">Scenic rocky cascade, check-dam, and giant fish sculpture nestled along crystalline exposures outside the core municipal polygon (greater Kottarakkara–Neduvathoor belt). Exact point coordinates are withheld from the municipal boundary map rather than approximated.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Administrative & Public Institutions -->
+    <section id="institutions" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 08 &bull; Public Governance</span>
+            <h2>Administrative and Public Institutions</h2>
+            <p class="section-desc">Key civic, judicial, policing, training, and educational offices headquartered in or serving Kottarakkara, with verified municipal placement and jurisdictional distinction.</p>
+          </div>
+        </div>
+
+        <div id="institutionsGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 9. Watershed & Drainage Management -->
+    <section id="watershed" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 09 &bull; Basin Hydrology</span>
+            <h2>Watershed and Drainage Management</h2>
+            <p class="section-desc">Catchment-scale analysis across five sub-watersheds belonging to the Kallada and Ithikkara river basins paired with 49 Strahler-ordered stream segments.</p>
+          </div>
+          <div class="download-row">
+            <a href="maps/ktr%20drainage%20completed.pdf" class="btn btn-secondary btn-sm" download>Drainage PDF</a>
+            <a href="data/spatial/watershed.geojson" class="btn btn-primary btn-sm" download>Watershed GeoJSON</a>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="card">
+            <div id="watershedMiniMap" class="mini-map-box"></div>
+            <div class="map-legend-inline">
+              <span class="legend-item"><span class="legend-swatch" style="background:#2b8cbe;"></span>Kallada Basin (7K45a, 7K45b)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#2ca25f;"></span>Ithikkara Basin (6I2e, 6I2g, 6I2h)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0b3a6e;"></span>1st–4th Order Streams (27.31 km)</span>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:1.25rem;">
+            <div class="card">
+              <h3 style="margin-bottom:0.65rem;font-size:1.02rem;">Stream Order Distribution (drainage.geojson)</h3>
+              <div class="chart-box" style="height:220px;"><canvas id="drainageOrderChart"></canvas></div>
+            </div>
+            <div class="card">
+              <h3>Catchment Interpretation &amp; Recommendations</h3>
+              <ul style="margin:0.6rem 0 0 1.2rem;font-size:0.9rem;display:grid;gap:0.45rem;">
+                <li><strong>Drainage Density:</strong> 1.539 km/km² (27.311 km across 17.747 km²) — moderate infiltration capacity through lateritic regolith.</li>
+                <li><strong>Basin Divide:</strong> Northern &amp; northeastern wards drain primarily into Kallada sub-watersheds (<code>7K45a</code>, <code>7K45b</code>), while southern/western plateau slopes feed Ithikkara sub-basins (<code>6I2e</code>, <code>6I2g</code>, <code>6I2h</code>).</li>
+                <li><strong>Recharge Strategy:</strong> Establish check-weirs along 2nd-order tributaries and preserve unlined valley-fill setbacks to sustain summer water tables (Jan–Mar).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Disaster Management Dashboard -->
+    <section id="disaster" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 10 &bull; Risk &amp; Resilience</span>
+            <h2>Disaster Management Dashboard</h2>
+            <p class="section-desc">GIS-derived terrain and hydrological susceptibility screening built transparently from workspace DEM, Slope, Geomorphology, and Drainage datasets.</p>
+          </div>
+          <a href="interactive-map.html?layer=suscept_flood" class="btn btn-primary btn-sm">Inspect Risk Layers in WebGIS</a>
+        </div>
+
+        <div class="notice-banner">
+          <strong>Methodological Transparency (Modelled Susceptibility vs. Recorded Events):</strong>
+          The workspace folder contains no historical municipal disaster-incident register or pre-classified government hazard shapefile. Accordingly, spatial zones below represent <strong>GIS-derived physical susceptibility indicators</strong> (low-lying valley fills ≤32 m along 3rd/4th-order channels for pluvial waterlogging/urban flooding, and ≥15° escarpments up to 34.26° for localized slope instability) rather than confirmed historical event footprints.
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="card">
+            <div id="disasterMiniMap" class="mini-map-box"></div>
+            <div class="map-legend-inline">
+              <span class="legend-item"><span class="legend-swatch" style="background:#0277bd;"></span>Waterlogging Susceptible (DEM ≤ 32 m)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#d84315;"></span>Steep Slope Watch (Slope ≥ 15°)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#e3c78f;"></span>Valley Fill Corridor</span>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:1.25rem;">
+            <div class="card">
+              <h3 style="margin-bottom:0.65rem;font-size:1.02rem;">Terrain Susceptibility Breakdown (30m DEM/Slope Grid)</h3>
+              <div class="chart-box" style="height:230px;"><canvas id="disasterSusceptChart"></canvas></div>
+            </div>
+            <div class="card">
+              <h3>Preparedness &amp; Mitigation Recommendations</h3>
+              <ul style="margin:0.6rem 0 0 1.2rem;font-size:0.89rem;display:grid;gap:0.45rem;">
+                <li><strong>Urban Waterlogging (KSRTC, Pulamon, Town):</strong> Lowest ward elevations (17–21 m) coincide with dense commercial buildings and 477 mm June / 311 mm Oct rain peaks; mandate pre-monsoon desilting of culverts &amp; zero encroachment on valley fills.</li>
+                <li><strong>Slope Stability (Eyamkunnu, Alumpara, Ambalappuram):</strong> Steep lateritic cut slopes (up to 34.26°) require retaining walls, vetiver bio-engineering, and regulated vertical hill-cutting.</li>
+                <li><strong>Summer Dry-Spell Drought Resilience:</strong> Low Jan–Feb rain (51 mm total) stresses porous laterite aquifers; prioritize ward-level rainwater recharge pits and school/college emergency shelter readiness.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Free GIS Data Download Centre -->
+    <section id="downloads" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 11 &bull; Open Geospatial Data</span>
+            <h2>Free GIS Data Download Centre</h2>
+            <p class="section-desc">Open academic access to all QGIS PDF maps, web-ready WGS84 GeoJSONs, complete multi-file Shapefile ZIP archives, GeoTIFF rasters, and statistical CSV/JSON tables—no login or paywall.</p>
+          </div>
+          <span id="downloadCountBadge" class="badge">Loading files...</span>
+        </div>
+
+        <div class="card">
+          <div class="table-controls">
+            <input type="search" id="downloadSearch" class="input-search" placeholder="Search dataset, PDF map, shapefile, CSV..." />
+            <select id="downloadCategoryFilter" class="select-filter">
+              <option value="ALL">All Categories</option>
+              <option value="PDF Map">PDF Maps (13)</option>
+              <option value="GeoJSON (WGS84)">GeoJSON — WGS84 Web-Ready</option>
+              <option value="Shapefile ZIP">Shapefile ZIP Bundles (3)</option>
+              <option value="Raster GeoTIFF">GeoTIFF Rasters (4)</option>
+              <option value="CSV / JSON Table">CSV &amp; JSON Tables</option>
+              <option value="GeoJSON (Original)">Original EPSG:32643 Files</option>
+              <option value="QGIS Project">QGIS Project (.qgz)</option>
+            </select>
+          </div>
+          <div class="table-wrap" style="max-height:520px;">
+            <table>
+              <thead>
+                <tr><th>Dataset / Map Title</th><th>Category</th><th>Format</th><th>Size</th><th>Action</th></tr>
+              </thead>
+              <tbody id="downloadTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Portal Developer & Cartographer -->
+    <section id="developer" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 12 &bull; Research &amp; Portal Credits</span>
+            <h2>Portal Developer &amp; Cartographer</h2>
+            <p class="section-desc">Academic authorship, cartographic compilation, and WebGIS engineering behind the Kottarakkara Municipality Micro-Level Resource Management Portal.</p>
+          </div>
+        </div>
+
+        <div class="developer-grid">
+          <article class="card developer-profile-card">
+            <div class="developer-head">
+              <div class="developer-avatar" aria-hidden="true">HL</div>
+              <div>
+                <span class="developer-role-badge">Portal Developer &amp; Cartographer</span>
+                <h3 class="developer-name">HAINA L. HERON</h3>
+              </div>
+            </div>
+
+            <ul class="developer-meta-list">
+              <li>
+                <svg class="developer-meta-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span><strong>Discipline:</strong> MSc Geography and Disaster Management</span>
+              </li>
+              <li>
+                <svg class="developer-meta-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                <span><strong>Institution:</strong> Sree Sankaracharya University of Sanskrit, Kalady, Kerala, India.</span>
+              </li>
+              <li>
+                <svg class="developer-meta-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+                <span><strong>Research Title:</strong> A WebGIS Based Micro Level Resource Management: A Case Study of Kottarakkara Municipality</span>
+              </li>
+              <li>
+                <svg class="developer-meta-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong>Study Area:</strong> Kottarakkara Municipality (30 Wards, 17.75 km²), Kollam District, Kerala</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card developer-details-card">
+            <div>
+              <h3 style="font-size:1.12rem;margin-bottom:0.35rem;">Cartographic &amp; WebGIS Implementation Details</h3>
+              <p style="font-size:0.88rem;color:#52635e;">Designed and developed as an open academic spatial decision-support system integrating primary QGIS cartography with interactive web mapping and micro-level resource analytics.</p>
+            </div>
+
+            <div class="developer-pillars">
+              <div class="developer-pillar">
+                <h4>GIS Database &amp; Thematic Cartography</h4>
+                <p>Compiled ward-level administrative boundaries, geology, geomorphology, lateritic soil, Strahler-ordered drainage, road/rail networks, and educational institution inventories in QGIS (<code>EPSG:32643</code> &amp; <code>EPSG:4326</code>) alongside 13 print-ready PDF map layouts.</p>
+              </div>
+              <div class="developer-pillar">
+                <h4>Terrain, Watershed &amp; Disaster Modelling</h4>
+                <p>Processed 30 m DEM, slope (<code>0°–34.26°</code>), hillshade, 50 m / 100 m contours, and Terrain-RGB tiles to profile Kallada &amp; Ithikkara micro-watersheds and identify terrain-driven waterlogging and steep-slope watch zones.</p>
+              </div>
+              <div class="developer-pillar">
+                <h4>Interactive 2D / 3D WebGIS Portal</h4>
+                <p>Engineered using Leaflet 2D GIS, MapLibre GL JS 3D terrain visualization, Chart.js climatic-demographic dashboards, and an open-access GIS Data Download Centre suitable for static web hosting.</p>
+              </div>
+            </div>
+
+            <div class="developer-tech-tags" aria-label="Technical stack">
+              <span class="developer-tech-tag">QGIS Cartography</span>
+              <span class="developer-tech-tag">Leaflet 2D WebGIS</span>
+              <span class="developer-tech-tag">MapLibre GL 3D DEM</span>
+              <span class="developer-tech-tag">Terrain-RGB Tiles</span>
+              <span class="developer-tech-tag">Chart.js Analytics</span>
+              <span class="developer-tech-tag">GeoJSON / ESRI Shapefile</span>
+              <span class="developer-tech-tag">EPSG:32643 &amp; EPSG:4326</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. User Panel & Open Community Spatial Space -->
+    <section id="community-points" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Section 13 &bull; Open Community Space</span>
+            <h2>User Panel &amp; Contributed Map Points</h2>
+            <p class="section-desc">An open collaborative space where any signed-in user can click the map to add extra field points, observations, and resource notes, and browse information added by all users.</p>
+          </div>
+          <a href="interactive-map.html" class="btn btn-primary btn-sm">Open Full Interactive Map</a>
+        </div>
+
+        <div class="up-kpi-row">
+          <div class="stat-card"><div class="stat-val" id="upStatTotal">0</div><div class="stat-lbl">Total Contributed Points</div></div>
+          <div class="stat-card water"><div class="stat-val" id="upStatContributors">0</div><div class="stat-lbl">Active Contributors</div></div>
+          <div class="stat-card geo"><div class="stat-val" id="upStatMine">0</div><div class="stat-lbl">Your Added Points</div></div>
+          <div class="stat-card gold"><div class="stat-val" id="upStatCategories">0</div><div class="stat-lbl">Categories Covered</div></div>
+        </div>
+
+        <div class="up-workbench">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.5rem;">
+              <strong style="color:#145345;font-size:0.95rem;">Click Anywhere on Map to Pick Coordinates</strong>
+              <span class="badge">Live Sync with Interactive Map</span>
+            </div>
+            <div id="userPanelMap"></div>
+            <div class="map-legend-inline">
+              <span class="legend-item"><span class="legend-swatch" style="background:#145345;border-radius:50%;"></span>Community User Points</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#c2592b;border-radius:50%;"></span>Your Added Points</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#f6d58e;border-radius:50%;"></span>New Point Selection</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.05rem;margin-bottom:0.25rem;">Add Extra Point &amp; Information</h3>
+            <p style="font-size:0.82rem;color:#52635e;margin-bottom:0.8rem;">Open to every authenticated user. Submissions appear immediately on the map and feed below.</p>
+            <div id="upAlert" class="up-alert" role="alert" aria-live="polite" style="margin-bottom:0.75rem;"></div>
+            <form id="upContribForm" class="up-form" novalidate>
+              <div>
+                <label for="upTitle">Location / Feature Title</label>
+                <input type="text" id="upTitle" placeholder="e.g., Pulamon Junction Stormwater Drain" maxlength="140" required />
+              </div>
+              <div class="up-form-row">
+                <div>
+                  <label for="upCategory">Category</label>
+                  <select id="upCategory">
+                    <option value="Public Facility">Public Facility</option>
+                    <option value="Waterlogging / Hazard">Waterlogging / Hazard</option>
+                    <option value="Road / Transport">Road / Transport</option>
+                    <option value="Education / Civic">Education / Civic</option>
+                    <option value="Tourism / Heritage">Tourism / Heritage</option>
+                    <option value="Environmental / Resource">Environmental / Resource</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="upLocality">Ward / Locality</label>
+                  <input type="text" id="upLocality" placeholder="e.g., Ward 24 - Pulamon" maxlength="80" />
+                </div>
+              </div>
+              <div class="up-form-row">
+                <div>
+                  <label for="upLat">Latitude (°N)</label>
+                  <input type="number" step="0.00001" id="upLat" placeholder="Click map or enter (e.g. 9.0005)" required />
+                </div>
+                <div>
+                  <label for="upLon">Longitude (°E)</label>
+                  <input type="number" step="0.00001" id="upLon" placeholder="Click map or enter (e.g. 76.7745)" required />
+                </div>
+              </div>
+              <div>
+                <label for="upDescription">Information &amp; Field Observations</label>
+                <textarea id="upDescription" rows="3" placeholder="Share resource details, condition, local observations, or accessibility notes..." maxlength="400"></textarea>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button type="submit" id="upSubmitBtn" class="btn btn-primary btn-sm">Publish Point &amp; Information</button>
+                <button type="button" id="upCancelEditBtn" class="btn btn-secondary btn-sm" style="display:none;">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="up-filter-bar">
+          <strong style="font-size:0.9rem;color:#145345;">User-Added Map Points &amp; Information Feed</strong>
+          <div class="up-filter-controls">
+            <input type="search" id="upSearchInput" class="input-search" placeholder="Search points, contributor, locality..." />
+            <select id="upCategoryFilter" class="select-filter" aria-label="Filter user points by category">
+              <option value="ALL">All Categories</option>
+              <option value="Public Facility">Public Facility</option>
+              <option value="Waterlogging / Hazard">Waterlogging / Hazard</option>
+              <option value="Road / Transport">Road / Transport</option>
+              <option value="Education / Civic">Education / Civic</option>
+              <option value="Tourism / Heritage">Tourism / Heritage</option>
+              <option value="Environmental / Resource">Environmental / Resource</option>
+              <option value="Other">Other</option>
+            </select>
+            <label class="up-mine-toggle"><input type="checkbox" id="upMineOnly" /> My Points Only</label>
+          </div>
+        </div>
+
+        <div id="upPointsGrid" class="up-points-grid">
+          <div class="card" style="grid-column:1/-1;text-align:center;color:#52635e;">Loading user-contributed map points...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Kottarakkara WebGIS Research Portal</h4>
+        <p><strong>A WebGIS Based Micro Level Resource Management: A Case Study of Kottarakkara Municipality</strong> — MSc Geography and Disaster Management spatial portal preserving original QGIS, GeoJSON, Shapefile, GeoTIFF, PDF, and photographic assets.</p>
+      </div>
+      <div>
+        <h4>Quick Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="interactive-map.html">Full-Screen Interactive WebGIS</a></li>
+          <li><a href="interactive-map.html?mode=3d">3D Terrain Visualization</a></li>
+          <li><a href="#thematic">Thematic Resource Maps</a></li>
+          <li><a href="#downloads">Free Data Download Centre</a></li>
+          <li><a href="#developer">Portal Developer &amp; Cartographer</a></li>
+          <li><a href="#community-points">User Panel &amp; Open Spatial Space</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Data Provenance &amp; CRS</h4>
+        <p>Original datasets preserved in <code>EPSG:32643</code> (WGS84 UTM Zone 43N) &amp; <code>CRS84</code>; interactive web layers served in <code>EPSG:4326</code> alongside Terrain-RGB DEM tiles. Suitable for GitHub Pages static hosting.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong id="modalTitle">Document Preview</strong>
+        <div style="display:flex;gap:0.6rem;align-items:center;">
+          <a id="modalDownload" href="#" class="btn btn-primary btn-sm" download>Download File</a>
+          <button type="button" id="modalClose" class="modal-close" aria-label="Close modal">&times;</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/education.js"></script>
+  <script src="js/layers.js"></script>
+  <script src="charts/climate-charts.js"></script>
+  <script src="charts/demographic-charts.js"></script>
+  <script src="js/climate.js"></script>
+  <script src="js/demographics.js"></script>
+  <script src="js/thematic.js"></script>
+  <script src="js/downloads.js"></script>
+  <script src="js/main.js"></script>
+  <script src="env.js"></script>
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/user-panel.js"></script>
+</body>
+</html>

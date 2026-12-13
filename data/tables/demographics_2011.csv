@@ -1,0 +1,17 @@
+Indicator,Value,Unit,Reference_Year,Source
+Total Population,29788,persons,2011,Census of India 2011 (Kottarakkara CT)
+Male Population,14075,persons,2011,Census of India 2011 (Kottarakkara CT)
+Female Population,15713,persons,2011,Census of India 2011 (Kottarakkara CT)
+Total Households,7669,households,2011,Census of India 2011 (Kottarakkara CT)
+Average Household Size,3.88,persons/household,2011,Derived from Census 2011
+Sex Ratio,1116,females per 1000 males,2011,Census of India 2011 (Kottarakkara CT)
+Child Sex Ratio (0-6),981,females per 1000 males,2011,Census of India 2011 (Kottarakkara CT)
+Literacy Rate (7+ years),96.37,percent,2011,Census of India 2011 (Kottarakkara CT)
+Male Literacy Rate,97.43,percent,2011,Census of India 2011 (Kottarakkara CT)
+Female Literacy Rate,95.44,percent,2011,Census of India 2011 (Kottarakkara CT)
+Scheduled Caste (SC) Share,14.21,percent,2011,Census of India 2011 (Kottarakkara CT)
+Scheduled Tribe (ST) Share,0.26,percent,2011,Census of India 2011 (Kottarakkara CT)
+Census Town Area,17.39,km2,2011,Census of India 2011
+Population Density,1713,persons/km2,2011,Census of India 2011
+GIS Municipal Boundary Area,17.747,km2,2024-2025,kottarakkara outline.geojson (EPSG:32643)
+Administrative Wards,30,wards,2024-2025,kottarakkara ward.geojson

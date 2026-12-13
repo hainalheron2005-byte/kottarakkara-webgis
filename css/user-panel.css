@@ -1,0 +1,208 @@
+/* ==========================================================================
+   User Panel & Open Community Spatial Space Styles (index.html#community-points)
+   ========================================================================== */
+
+.up-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.up-workbench {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.35rem;
+  margin-bottom: 1.5rem;
+  align-items: start;
+}
+
+#userPanelMap {
+  width: 100%;
+  height: 360px;
+  border-radius: 10px;
+  border: 1px solid #b4c7bf;
+  background: #e9efec;
+  cursor: crosshair;
+  z-index: 1;
+}
+
+.up-form {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.up-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.up-form label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #145345;
+  margin-bottom: 0.25rem;
+}
+
+.up-form input,
+.up-form select,
+.up-form textarea {
+  width: 100%;
+  padding: 0.52rem 0.7rem;
+  border: 1px solid #b4c7bf;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: #1b2623;
+  background: #fbfdfc;
+}
+
+.up-form input:focus,
+.up-form select:focus,
+.up-form textarea:focus {
+  outline: none;
+  border-color: #145345;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(20, 83, 69, 0.12);
+}
+
+.up-alert {
+  display: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  border-left: 4px solid;
+}
+
+.up-alert.visible { display: block; }
+.up-alert.info { background: #eef5fa; border-color: #156594; color: #0f4466; }
+.up-alert.success { background: #eaf6f1; border-color: #145345; color: #0f3d32; }
+.up-alert.error { background: #fdf0ed; border-color: #c2592b; color: #7d2f12; }
+
+.up-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-surface-alt, #edf3ef);
+  border: 1px solid var(--border, #d5e0db);
+  border-radius: 10px;
+}
+
+.up-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.up-mine-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #145345;
+  cursor: pointer;
+}
+
+.up-points-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.up-point-card {
+  background: #ffffff;
+  border: 1px solid #d5e0db;
+  border-top: 3.5px solid #145345;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: 0 2px 8px rgba(15, 36, 31, 0.05);
+}
+
+.up-point-card.is-mine {
+  border-top-color: #c2592b;
+}
+
+.up-point-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.up-point-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 0.96rem;
+  color: #0f241f;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.up-point-desc {
+  font-size: 0.83rem;
+  color: #364742;
+  line-height: 1.48;
+  background: #f7faf8;
+  border-left: 3px solid #145345;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0 6px 6px 0;
+  margin: 0;
+}
+
+.up-point-meta {
+  list-style: none;
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.79rem;
+  color: #465b54;
+  padding: 0;
+  margin: 0;
+}
+
+.up-point-meta strong {
+  color: #145345;
+}
+
+.up-point-actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid #edf3ef;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+@media (max-width: 1080px) {
+  .up-workbench {
+    grid-template-columns: 1fr;
+  }
+  .up-points-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .up-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .up-points-grid,
+  .up-form-row,
+  .up-kpi-row {
+    grid-template-columns: 1fr;
+  }
+  #userPanelMap {
+    height: 290px;
+  }
+}

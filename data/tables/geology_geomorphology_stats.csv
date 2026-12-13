@@ -1,0 +1,9 @@
+Category,Subcategory,Feature_Count,Area_km2,Share_Pct,Source_File
+Geology,Migmatite Complex (Metamorphic Rocks),1,14.892,83.91,geology.geojson
+Geology,Khondalite Group of rocks (Metamorphic Rocks),1,2.150,12.11,geology.geojson
+Geology,Sand and Silt (Unconsolidated Sediments),1,0.705,3.97,geology.geojson
+Geomorphology,Lower Plateau (Lateritic) - Dissected,1,15.235,85.65,geomorphology.geojson
+Geomorphology,Valley Fill (Pediplain Weathered/buried),2,2.327,13.08,geomorphology.geojson
+Geomorphology,Residual Mount (Lower Plateau Lateritic),2,0.125,0.70,geomorphology.geojson
+Geomorphology,Linear ridge (Lower Plateau),1,0.101,0.57,geomorphology.geojson
+Soil,Laterite Soil,1,17.747 (municipality coverage),100.00,soil.geojson

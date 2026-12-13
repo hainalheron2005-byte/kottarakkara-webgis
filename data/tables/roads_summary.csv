@@ -1,0 +1,6 @@
+Dataset,Class_Name,Segment_Count,Length_km,Share_Pct
+road.geojson (Thematic Major Roads),STATE HIGHWAY,18,7.080,26.83
+road.geojson (Thematic Major Roads),DISTRICT ROAD,30,17.405,65.96
+road.geojson (Thematic Major Roads),VILLAGE ROAD,4,0.581,2.20
+road.geojson (Thematic Major Roads),CART TRACK IN PLAINS,6,1.321,5.01
+road.geojson Total,All Thematic Segments,58,26.387,100.00
