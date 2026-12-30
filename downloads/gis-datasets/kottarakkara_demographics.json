@@ -1,0 +1,43 @@
+{
+  "title": "Kottarakkara Demographic & Administrative Profile",
+  "administrative_status": "Municipality (Upgraded from Grama Panchayat on 14 January 2015)",
+  "district": "Kollam",
+  "state": "Kerala, India",
+  "census_year": 2011,
+  "source_note": "Primary demographic indicators are sourced from the Census of India 2011 (Kottarakkara Census Town, Kollam District) and Local Self Government Department (LSGD) Kerala municipal records. Ward-wise population, occupation, and age-group tables were not included in the local workspace datasets and await post-2015 municipal census release; GIS ward area and terrain metrics below are computed directly from the 30-ward GIS dataset.",
+  "summary": {
+    "total_population": 29788,
+    "male_population": 14075,
+    "female_population": 15713,
+    "households": 7669,
+    "avg_household_size": 3.88,
+    "sex_ratio_per_1000": 1116,
+    "child_sex_ratio_per_1000": 981,
+    "literacy_rate_7plus_pct": 96.37,
+    "male_literacy_pct": 97.43,
+    "female_literacy_pct": 95.44,
+    "sc_pct": 14.21,
+    "st_pct": 0.26,
+    "census_area_km2": 17.39,
+    "population_density_per_km2": 1713,
+    "gis_outline_area_km2": 17.747,
+    "ward_count": 30
+  },
+  "data_gaps": [
+    {
+      "indicator": "Ward-wise Population & Household Counts",
+      "status": "Not available in local workspace / post-2015 delimitation",
+      "explanation": "Kottarakkara became a Municipality in 2015 with 30 wards (after the 2011 Census). Ward-level census counts are not fabricated; instead, verified GIS ward areas (km²) and terrain metrics are presented."
+    },
+    {
+      "indicator": "Decadal Population Growth (2001–2011 / 2011–2021)",
+      "status": "Pending updated Census release",
+      "explanation": "No historical or post-2011 municipal census table is present in the workspace."
+    },
+    {
+      "indicator": "Occupational & Age-Group Breakdown",
+      "status": "Not available in local workspace datasets",
+      "explanation": "Detailed Primary Census Abstract worker/age tables were not provided in the source folder."
+    }
+  ]
+}

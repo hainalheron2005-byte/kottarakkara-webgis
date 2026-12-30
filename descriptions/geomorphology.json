@@ -1,0 +1,49 @@
+{
+  "key": "geomorphology",
+  "title": "Geomorphic Units & Landform Classification",
+  "layers": ["geomorphology", "outline"],
+  "pdf": "downloads/maps-and-reports/kottarakkara-geomorphology-map.pdf",
+  "dataset": "downloads/gis-datasets/geomorphology.geojson",
+  "datasetLabel": "Download Geomorphology GeoJSON",
+  "dataset2": "downloads/gis-datasets/geology_geomorphology_stats.csv",
+  "dataset2Label": "Download Landform Stats CSV",
+  "stats": "Lower Plateau (Lateritic) - Dissected: 15.235 km² (85.65%) | Valley Fill: 2.327 km² (13.08%) | Residual Mount: 0.125 km² (0.70%) | Linear Ridge: 0.101 km² (0.57%)",
+  "characteristics": "Midland erosional topography characterized by a broad dissected lateritic lower plateau incised by flat-bottomed weathered pediplain valley fills and punctuated by isolated southern residual mounts and linear ridges.",
+  "explanation": "Dissected lateritic lower plateau forms the undulating matrix across 85.65% (15.235 km²) of the municipality, incised by branching weathered pediplain valley fills (2.327 km², 13.08%) and isolated residual mounts (0.125 km²) and linear ridges (0.101 km²) in the south-southwest.",
+  "interpretation": "Valley fills act as natural surface-drainage corridors and high-potential shallow aquifer zones, whereas dissected plateau interfluves support dense settlements, transport corridors, and mixed plantations.",
+  "management": "Restrict impervious infilling inside valley-fill corridors to prevent urban flash flooding and safeguard seasonal groundwater recharge.",
+  "units": {
+    "Lower Plateau (Lateritic) - Dissected": {
+      "landformClass": "Plateau / Lower Plateau (Lateritic)",
+      "areaKm2": "15.235 km²",
+      "sharePct": "85.65%",
+      "characteristics": "Gently to moderately undulating midland lateritic surface (30–90 m MSL) dissected by dendritic headwater streams.",
+      "distribution": "Dominates the northern, central, eastern, and western upland interfluves across nearly all 30 municipal wards.",
+      "importance": "Principal terrain unit for residential settlement growth, institutional campuses, road arterials, and rainwater infiltration."
+    },
+    "Valley Fill": {
+      "landformClass": "Pediplain / Pediplain Weathered-Buried",
+      "areaKm2": "2.327 km²",
+      "sharePct": "13.08%",
+      "characteristics": "Flat-bottomed, low-gradient weathered and alluvial troughs (17–32 m MSL) cutting across the dissected plateau.",
+      "distribution": "Forms branching linear corridors through central Pulamon, KSRTC, and northern/eastern stream valleys.",
+      "importance": "Critical stormwater conveyance channels and shallow groundwater discharge zones; highly sensitive to culvert blockages and wetland filling."
+    },
+    "Residual Mount": {
+      "landformClass": "Plateau / Lower Plateau (Lateritic)",
+      "areaKm2": "0.125 km²",
+      "sharePct": "0.70%",
+      "characteristics": "Steep-flanked isolated rocky/lateritic hills rising sharply above surrounding plateau levels (up to 100–124 m MSL).",
+      "distribution": "Mapped in two distinct pockets in the southern and southwestern municipal upland belt.",
+      "importance": "Prominent local topographic landmarks requiring slope-stability protection along cut quarry or road margins."
+    },
+    "Linear ridge(Lower Plateau)": {
+      "landformClass": "Plateau / Lower Plateau (Lateritic)",
+      "areaKm2": "0.101 km²",
+      "sharePct": "0.57%",
+      "characteristics": "Narrow elongated structural ridge crests reflecting differential erosion along metamorphic foliation.",
+      "distribution": "Occurs as a localized linear crest within the southern upland belt of the municipality.",
+      "importance": "Acts as a local micro-watershed divide separating small first-order drainage headwaters."
+    }
+  }
+}

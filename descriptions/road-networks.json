@@ -1,0 +1,59 @@
+{
+  "key": "roads",
+  "title": "Road Network & Arterial Connectivity",
+  "layers": ["roads_osm", "roads_thematic", "railway", "outline"],
+  "pdf": "downloads/maps-and-reports/kottarakkara-road-network-map.pdf",
+  "dataset": "downloads/gis-datasets/kottarakkara_road_shp.zip",
+  "datasetLabel": "Download Road Shapefile (.zip)",
+  "dataset2": "downloads/gis-datasets/roads_thematic.geojson",
+  "dataset2Label": "Download Thematic Roads GeoJSON",
+  "dataset3": "downloads/gis-datasets/roads_summary.csv",
+  "dataset3Label": "Download Road Length Summary CSV",
+  "stats": "Thematic Roads: 26.387 km (58 segs: SH 7.080 km, District 17.405 km, Village/Cart 1.902 km) | Full OSM Network: 688 segments",
+  "characteristics": "Radial arterial network centred on Kottarakkara Town and Pulamon Junction, formed by the north–south Main Central (MC) Road (SH-1), the east–west Kollam–Shenkottai National Highway (NH-744), and radiating District/Village feeder links.",
+  "explanation": "Kottarakkara acts as a regional transport crossroads where State Highway 1 (MC Road, 7.080 km mapped in thematic layer) intersects NH-744 alongside 17.405 km of District Roads, 1.902 km of Village Roads/Cart Tracks, and 688 detailed local OSM road segments.",
+  "interpretation": "Radial convergence through Pulamon and Town markets creates dense ribbon urban growth and high pedestrian-vehicular load along central low-elevation wards, directly influencing emergency response travel times and drainage-culvert demand.",
+  "management": "Supports bypass traffic relief planning, emergency ambulance routing during localized flooding, and paved drainage-sidewalk upgrades along major SH-1 and NH-744 bottlenecks.",
+  "units": {
+    "STATE HIGHWAY": {
+      "segmentCount": "18 segments (Thematic)",
+      "lengthKm": "7.080 km",
+      "sharePct": "26.83%",
+      "characteristics": "High-capacity State Highway corridor (MC Road / SH-1 alignment) linking Thiruvananthapuram–Kottarakkara–Adoor–Kottayam.",
+      "distribution": "Runs north–south through central commercial hubs (Pulamon, Town Core, Market Junction) bisecting the municipality.",
+      "importance": "Primary economic spine handling inter-district freight, state transport buses, and dense institutional/commercial frontage."
+    },
+    "DISTRICT ROAD": {
+      "segmentCount": "30 segments (Thematic)",
+      "lengthKm": "17.405 km",
+      "sharePct": "65.96%",
+      "characteristics": "Major and Other District Roads (MDR/ODR) connecting municipal wards to neighboring panchayats such as Puthoor, Oyoor, Mylom, and Ezhukone.",
+      "distribution": "Radiate outward in all directions across residential plateau wards and valley crossings.",
+      "importance": "Largest classified road share (65.96%), critical for daily school/college commuting, agricultural trade, and ward-level emergency accessibility."
+    },
+    "VILLAGE ROAD": {
+      "segmentCount": "4 segments (Thematic)",
+      "lengthKm": "0.581 km",
+      "sharePct": "2.20%",
+      "characteristics": "Local neighborhood collector streets and narrow municipal ward links serving peripheral homestead clusters.",
+      "distribution": "Distributed in peripheral northern and southern plateau wards connecting homes to district arterials.",
+      "importance": "Essential last-mile civic connectivity for waste collection, drinking-water tankers, and fire/medical access."
+    },
+    "CART TRACK IN PLAINS": {
+      "segmentCount": "6 segments (Thematic)",
+      "lengthKm": "1.321 km",
+      "sharePct": "5.01%",
+      "characteristics": "Unmetalled/semi-metalled traditional tracks traversing valley margins and interior agricultural holdings.",
+      "distribution": "Mostly in eastern and southern valley-fill borders and peripheral farmland pockets.",
+      "importance": "Highlights rural-to-urban transition zones requiring planned upgrading and stormwater drainage alongside agricultural access."
+    },
+    "NH744": {
+      "segmentCount": "OSM Highway Classification",
+      "lengthKm": "East–West Highway Corridor",
+      "sharePct": "National Highway Spine",
+      "characteristics": "Kollam–Thirumangalam / Shenkottai National Highway passing east–west across Kottarakkara.",
+      "distribution": "Links coastal Kollam via Neduvathoor and Pulamon Junction toward Punalur and Tamil Nadu.",
+      "importance": "Strategic interstate corridor driving regional trade, logistics, and heavy transit load through Kottarakkara."
+    }
+  }
+}

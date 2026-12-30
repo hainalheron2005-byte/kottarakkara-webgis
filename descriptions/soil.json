@@ -1,0 +1,26 @@
+{
+  "key": "soil",
+  "title": "Soil Distribution & Classification",
+  "layers": ["soil", "wards", "outline"],
+  "pdf": null,
+  "missingNotice": "No standalone Soil PDF layout was included in the source maps folder. Soil GeoJSON (WGS84) and tabulated area statistics CSV are available below.",
+  "dataset": "downloads/gis-datasets/soil.geojson",
+  "datasetLabel": "Download Soil GeoJSON",
+  "dataset2": "downloads/gis-datasets/geology_geomorphology_stats.csv",
+  "dataset2Label": "Download Soil Area CSV",
+  "stats": "Dominant Soil Unit: Laterite Soil | Municipal Coverage: 17.747 km² (100% of GIS Soil Layer)",
+  "characteristics": "Deeply weathered, iron- and aluminium-oxide rich, well-drained acidic tropical laterite soil derived under intense humid monsoon leaching of Precambrian migmatite and khondalite bedrock.",
+  "explanation": "The spatial soil layer (`soil.geojson`) classifies the entire 17.747 km² area of Kottarakkara Municipality under Laterite Soil formed by intensive tropical weathering across the midland dissected plateau.",
+  "interpretation": "Porous vesicular laterite profiles permit rapid vertical infiltration during early southwest monsoon rains (June–July) and feed unconfined aquifers, but suffer surface crusting when bare and summer moisture deficit between January and March.",
+  "management": "Ideal for contour rainwater recharge pits, organic mulching, check-dams, and mixed homestead cultivation (coconut, rubber, pepper, plantain, tapioca) while minimizing bare-soil erosion on sloping plots.",
+  "units": {
+    "Laterite Soil": {
+      "soilOrder": "Tropical Midland Laterite (Ferrallitic Weathering Mantle)",
+      "areaKm2": "17.747 km²",
+      "sharePct": "100.00%",
+      "characteristics": "Porous, reddish-brown, iron-sesquioxide rich soil with high permeability and rapid internal drainage, overlying mottled lithomargic clay and saprolite.",
+      "distribution": "Continuous municipal coverage across upland dissected plateaus as well as weathered midland slopes across all 30 wards.",
+      "importance": "Governs municipal groundwater recharge capacity, domestic open-well sustainability, hillside foundation stability, and midland agricultural productivity."
+    }
+  }
+}

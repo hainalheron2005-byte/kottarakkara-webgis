@@ -1,0 +1,41 @@
+{
+  "key": "geology",
+  "title": "Lithology & Geological Formations",
+  "layers": ["geology", "outline"],
+  "pdf": "downloads/maps-and-reports/kottarakkara-geology-map.pdf",
+  "dataset": "downloads/gis-datasets/geology.geojson",
+  "datasetLabel": "Download Geology GeoJSON",
+  "dataset2": "downloads/gis-datasets/geology_geomorphology_stats.csv",
+  "dataset2Label": "Download Geology Stats CSV",
+  "stats": "Migmatite Complex: 14.892 km² (83.91%) | Khondalite Group: 2.150 km² (12.11%) | Sand & Silt: 0.705 km² (3.97%)",
+  "characteristics": "Underlain by Precambrian crystalline rocks of the South Indian Granulite Terrain (Migmatite Complex and Khondalite Group), capped by weathered lateritic profiles and minor Quaternary alluvial Sand and Silt along valley floors.",
+  "explanation": "The basement lithology belongs to the Precambrian South Indian Granulite Terrain dominated by Migmatite Complex (14.892 km², 83.91%), traversed by an E–W Khondalite Group belt (2.150 km², 12.11%) in the south and eastern margin, with unconsolidated Quaternary Sand and Silt patches (0.705 km², 3.97%) in the northeast.",
+  "interpretation": "Crystalline metamorphic basement weathered into porous laterite caps controls groundwater storage along fracture/joint lineaments and alluvial valley fills, while khondalite bands correspond to prominent upland ridges.",
+  "management": "Guides rock-quarry siting buffers, borewell fracture-zone targeting, and safe foundation design across laterite-mantled vs. unconsolidated valley terrain.",
+  "units": {
+    "Migmatite Complex": {
+      "rockGroup": "Metamorphic Rocks",
+      "areaKm2": "14.892 km²",
+      "sharePct": "83.91%",
+      "characteristics": "High-grade crystalline biotite-hornblende gneiss and migmatite rock formation deeply weathered near the surface into porous midland laterite.",
+      "distribution": "Forms the extensive bedrock matrix across central, northern, and western Kottarakkara Municipality.",
+      "importance": "Primary host bedrock supporting domestic open wells, urban foundations, and shallow fractured-rock groundwater storage."
+    },
+    "Khondalite Group of rocks": {
+      "rockGroup": "Metamorphic Rocks",
+      "areaKm2": "2.150 km²",
+      "sharePct": "12.11%",
+      "characteristics": "Garnet-sillimanite-graphite schists and gneisses of metasedimentary Precambrian origin showing deeper weathering profiles.",
+      "distribution": "Occurs mainly as a linear east–west crystalline belt along the southern and southeastern municipal margin.",
+      "importance": "Supports undulating upland ridges and requires slope-stability care where steep road/hill cuts expose weathered gneiss."
+    },
+    "Sand and Silt": {
+      "rockGroup": "Unconsolidated Sediments",
+      "areaKm2": "0.705 km²",
+      "sharePct": "3.97%",
+      "characteristics": "Quaternary unconsolidated alluvial sand, silt, and fine clayey valley deposits derived from adjacent lateritic highlands.",
+      "distribution": "Concentrated in low-lying northeastern valley tracts along drainage channels.",
+      "importance": "High shallow-aquifer recharge zone with softer foundation soils prone to seasonal waterlogging during intense monsoons."
+    }
+  }
+}

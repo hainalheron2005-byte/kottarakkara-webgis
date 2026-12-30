@@ -1,0 +1,53 @@
+{
+  "key": "drainage",
+  "title": "Stream Network & Strahler Ordering",
+  "layers": ["wards", "drainage", "outline"],
+  "pdf": "downloads/maps-and-reports/kottarakkara-drainage-map.pdf",
+  "dataset": "downloads/gis-datasets/drainage.geojson",
+  "datasetLabel": "Download Drainage GeoJSON",
+  "dataset2": "downloads/gis-datasets/drainage_summary.csv",
+  "dataset2Label": "Download Drainage Summary CSV",
+  "stats": "49 Stream Segments | Total Length: 27.311 km | Drainage Density: 1.539 km/km² | Max Order: 4th Order",
+  "characteristics": "Sub-dendritic to dendritic natural drainage network ranked from 1st- to 4th-order channels under Strahler stream ordering, draining into the Kallada and Ithikkara river sub-basins.",
+  "explanation": "The municipal drainage layer contains 49 mapped stream segments totalling 27.311 km (drainage density 1.539 km/km²): 24 first-order (11.957 km, 43.78%), 14 second-order (8.889 km, 32.55%), 9 third-order (4.995 km, 18.29%), and 2 fourth-order trunk segments (1.470 km, 5.38%).",
+  "interpretation": "Moderate drainage density (1.539 km/km²) reflects permeable lateritic surface infiltration across upper slopes combined with Valley Fill structural convergence along northern and eastern main channels.",
+  "management": "Prioritize pre-monsoon culvert desilting, check-dam maintenance, and riparian buffer protection along 3rd- and 4th-order reaches before June (477 mm) and October (311 mm) rainfall peaks.",
+  "units": {
+    "1": {
+      "label": "1st Order Stream Segment",
+      "segmentCount": "24 segments",
+      "totalLength": "11.957 km",
+      "sharePct": "43.78%",
+      "characteristics": "Ephemeral and seasonal headwater rills/channels with no upstream mapped tributaries.",
+      "distribution": "Originate across dissected lateritic slopes, residual mount flanks, and upland interfluves throughout outer wards.",
+      "importance": "Primary runoff-collection zone; conservation through vegetative bunds slows soil erosion and enhances local groundwater percolation."
+    },
+    "2": {
+      "label": "2nd Order Stream Segment",
+      "segmentCount": "14 segments",
+      "totalLength": "8.889 km",
+      "sharePct": "32.55%",
+      "characteristics": "Sub-dendritic junction channels formed by confluence of two 1st-order streams.",
+      "distribution": "Traverse transitional valley slopes linking outer residential wards toward central valley fills.",
+      "importance": "Carries concentrated monsoon stormwater into built-up corridors; road crossings here require adequate box/pipe culvert sizing."
+    },
+    "3": {
+      "label": "3rd Order Stream Segment",
+      "segmentCount": "9 segments",
+      "totalLength": "4.995 km",
+      "sharePct": "18.29%",
+      "characteristics": "Perennial/semi-perennial trunk tributaries draining broader weathered pediplain valleys.",
+      "distribution": "Flow across low-lying central and northern valley-fill troughs (Pulamon–KSRTC–eastern valley alignment).",
+      "importance": "Key flood-conveyance arteries; bank stabilization and periodic silt removal prevent road and market submergence."
+    },
+    "4": {
+      "label": "4th Order Stream Segment",
+      "segmentCount": "2 segments",
+      "totalLength": "1.470 km",
+      "sharePct": "5.38%",
+      "characteristics": "Main municipal trunk outlet channels carrying cumulative discharge from multiple 3rd-order tributaries.",
+      "distribution": "Located along the eastern and northeastern low-elevation municipal margin draining toward the basin outlet.",
+      "importance": "Critical municipal outfall reach where peak discharge and low terrain elevation (17–25 m) demand strict floodplain protection."
+    }
+  }
+}
